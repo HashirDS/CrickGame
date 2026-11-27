@@ -1,17 +1,32 @@
 # Changelog
 
-All notable changes to xcricket. Newest first. Format: Added / Changed / Fixed / Removed.
-Add your changes under [Unreleased] as you work; they move under a version number at release.
+All notable changes, newest first. Add your changes under [Unreleased] as you work; they move under a version number at release. The version number lives in `VERSION`.
 
 ## [Unreleased]
-### Added
-- requirements.txt with exact versions of all tools, SDKs, language settings and Unity packages
 
-## [0.1.0] - 2026-11-27
-### Added
-- Unity 6.3 LTS project (URP 3D template) in `game/`
-- Android build setup: package com.datixai.xcricket, landscape, IL2CPP, ARM64, min API 24
-- Content folders for art, audio, prefabs, scenes and scripts
-- `xcricket` editor menu: Apply Project Setup, Build Android APK
-- Team guide (CLAUDE.md), VERSION file, changelog, work log and decisions record
-- First test APK built and run on the Pixel 7 emulator (sample scene)
+## 0.4.0 (2026-11-27)
+
+Merged the xcricket setup work (Datix AI) into this repository.
+
+- Added a Unity 6.3 LTS project (URP 3D template) in `game/`, with Android build settings: package com.datixai.xcricket, landscape, IL2CPP, ARM64, min API 24.
+- Added the `xcricket` editor menu (Apply Project Setup, Build Android APK). The first test APK built and ran on a Pixel 7 emulator (sample scene only).
+- Added team files: CLAUDE.md (team guide), VERSION (single source for the app version), requirements.txt (exact tool, SDK and package versions), docs/WORKLOG.md and docs/DECISIONS.md.
+- Not done yet: the C# match model in `unity/Assets/Scripts` is not yet inside the `game/` Unity project.
+
+## 0.3.0 (2026-11-27)
+
+- Ported the match model and game data to C# for Unity (`unity/Assets/Scripts`).
+- Added a parity check: the C# port and the browser version print 30,400 lines of deliveries, shots and innings, and the two outputs are identical.
+
+## 0.2.0 (2026-11-27)
+
+- Rebuilt the browser game in real 3D with three.js: three stadiums (day, evening, night), shadows, crowd, floodlights and 3D players on one shared skeleton.
+- Added four fictional teams of eleven, a home menu, match setup, toss, a full match against an AI side, practice nets and a result screen.
+- Added pitch conditions, per-ground boundary sizes, difficulty levels, shot assist, a timing meter, a wagon wheel and commentary lines.
+- Redesigned the controls: shot buttons sit in the direction each shot goes.
+
+## 0.1.0 (2026-11-27)
+
+- First playable prototype: one bowler, one batter, one ball, drawn in 2D.
+- Seeded, closed-form ball model and timing-based batting with six shots.
+- One skeleton and one animation set shared by every player.

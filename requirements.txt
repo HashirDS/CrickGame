@@ -58,6 +58,10 @@ Emulator device                 = Pixel 7, API 35, Google Play x86_64 image
 [art-and-assets]
 Blender                         = 5.3           # save models to game/Assets/Art/Models
 
+[browser-prototype]                             # cricket-demo/
+Node.js                         = 26.13.1
+three.js                        = 0.187.0       # bundled in cricket-demo/vendor, MIT licence
+
 [version-control]
 Git                             = 2.56 or newer
-Repository                      = https://github.com/datixai/cricgame (private)
+Repository                      = https://github.com/HashirDS/Game

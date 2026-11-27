@@ -1,14 +1,17 @@
 # xcricket: team guide (read this first, every session)
 
-Shared guide for everyone working on xcricket (people and Claude). Developed by **Datix AI** and **xactgen**. Repo: github.com/datixai/cricgame (private).
+Shared guide for everyone working on this game (people and Claude). Developed by **Datix AI** and **xactgen**. Repo: github.com/HashirDS/Game (the older datixai/cricgame repo is no longer used).
 
 ## What this is
-A mobile cricket game: playable cricket plus a player card collection system (cards, squads, shards, gems, seasons, live events). Android first, iOS later.
+Project Crease (also called xcricket in the Datix AI files; final name not decided): a mobile 3D cricket game, playable cricket plus a player card collection system (cards, squads, shards, gems, seasons, live events). Android first, iOS later. All teams, players and grounds are invented.
 
 ## Current status
 - Version: see `VERSION` (single source of truth)
-- Phase: project setup done, gameplay not started
-- Platforms: Android builds working (APK tested on Pixel 7 emulator). iOS module installed, iOS builds not set up yet (need a Mac or Unity Build Automation)
+- Browser prototype (`cricket-demo/`): batting, ball model, AI innings, menus, full match work
+- C# match model (`unity/`): ported and parity checked, not yet inside the Unity project
+- Unity project (`game/`): set up, Android APK builds and runs (sample scene only)
+- Next: move the C# match model into `game/`, then 3D scene and batting in Unity
+- iOS module installed, iOS builds not set up yet (need a Mac or Unity Build Automation)
 - Last updated: 2026-11-27 by Ahmed Ali
 
 ## Start of every work session (everyone)
@@ -27,7 +30,7 @@ A mobile cricket game: playable cricket plus a player card collection system (ca
 | Person | Area | Files / scenes they own right now |
 |---|---|---|
 | Ahmed Ali (Datix AI) | Project setup, build pipeline | `game/Assets/Editor`, build settings |
-| (xactgen member) | (fill in) | (fill in) |
+| asher / Hashir (HashirDS) | Browser prototype, C# match model | `cricket-demo/`, `unity/` |
 | (third member) | (fill in) | (fill in) |
 
 Unity scenes and prefabs cannot be merged safely. Claim a scene or prefab here before editing it, release it when done.
@@ -40,11 +43,13 @@ Exact versions of every app, language setting, SDK and Unity package are in `req
 - Blender 5.3 for 3D models
 
 ## Project layout
+- `cricket-demo/`: browser prototype (three.js). Run: `cd cricket-demo` then `node serve.js`, open http://localhost:5173. Checks: `node tests/sim.test.js`
+- `unity/`: C# match model and data, with a parity check against the browser version (see unity/README.md)
 - `game/`: the Unity project (open this folder in Unity Hub with "Add project from disk")
 - `game/Assets/Art/Models`: Blender `.blend` / `.fbx` files
 - `game/Assets/Scripts/{Gameplay,Cards,UI,AI}`: C# code by area
 - `game/Assets/Editor/XcricketSetup.cs`: project setup and APK build (menu: xcricket)
-- `docs/`: WORKLOG.md (daily work record), DECISIONS.md (decisions)
+- `docs/`: ARCHITECTURE.md (structure), WORKLOG.md (daily work record), DECISIONS.md (decisions)
 - `Builds/`: local APK output, never committed
 
 ## Build

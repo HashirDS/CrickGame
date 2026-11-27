@@ -1,4 +1,14 @@
-# Unity generated
+node_modules/
+.claude/
+research_notes/
+reports/
+
+# Unity (both project folders)
+unity/Library/
+unity/Temp/
+unity/Obj/
+unity/Logs/
+unity/UserSettings/
 game/[Ll]ibrary/
 game/[Tt]emp/
 game/[Oo]bj/
@@ -7,19 +17,21 @@ game/[Bb]uilds/
 game/[Ll]ogs/
 game/[Uu]ser[Ss]ettings/
 game/[Mm]emoryCaptures/
-game/*.csproj
-game/*.sln
-game/*.slnx
-game/*.user
-game/*.pidb
-game/*.booproj
-game/*.svd
-game/*.pdb
-game/*.mdb
-game/*.opendb
-game/*.VC.db
+game/.utmp/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
 game/sysinfo.txt
 game/crashlytics-build.properties
+*.exe
 
 # Build output
 Builds/
@@ -33,6 +45,3 @@ Builds/
 # OS
 Thumbs.db
 .DS_Store
-
-# Unity build temp
-game/.utmp/
