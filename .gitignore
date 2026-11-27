@@ -1,0 +1,38 @@
+# Unity generated
+game/[Ll]ibrary/
+game/[Tt]emp/
+game/[Oo]bj/
+game/[Bb]uild/
+game/[Bb]uilds/
+game/[Ll]ogs/
+game/[Uu]ser[Ss]ettings/
+game/[Mm]emoryCaptures/
+game/*.csproj
+game/*.sln
+game/*.slnx
+game/*.user
+game/*.pidb
+game/*.booproj
+game/*.svd
+game/*.pdb
+game/*.mdb
+game/*.opendb
+game/*.VC.db
+game/sysinfo.txt
+game/crashlytics-build.properties
+
+# Build output
+Builds/
+*.apk
+*.aab
+
+# Blender backups
+*.blend1
+*.blend2
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Unity build temp
+game/.utmp/
