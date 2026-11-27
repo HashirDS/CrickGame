@@ -4,11 +4,10 @@ A 3D cricket game for Android and iOS, in early development. Current version: **
 
 Developed by **Datix AI** and **xactgen**. Team members: read [CLAUDE.md](CLAUDE.md) first, every session.
 
-Three things live in this repository:
+Two things live in this repository:
 
 - `cricket-demo/`: a playable browser build. It is the working prototype for gameplay, match flow and controls.
-- `unity/`: the match model and game data in C#, written for Unity 6.
-- `game/`: the Unity 6.3 LTS project (URP) with Android build setup. Open this folder in Unity Hub. The C# from `unity/` still has to be moved in.
+- `game/`: the Unity 6.3 LTS project (URP) with Android build setup, and the C# match model and game data in `game/Assets/Scripts/Core`. Open this folder in Unity Hub.
 
 Every team, player, ground and sponsor name in the game is invented. No real player, team or tournament is used.
 
@@ -26,7 +25,7 @@ Every team, player, ground and sponsor name in the game is invented. No real pla
 | Moving fielders, running between wickets | No | No |
 | Online play, accounts, server | No | No |
 
-The `game/` Unity project opens and builds an Android APK (sample scene only, ran on a Pixel 7 emulator). The match model is not in it yet.
+The `game/` Unity project compiles the C# match model (assembly `Crease.Core`) and builds an Android APK (sample scene only, ran on a Pixel 7 emulator). Nothing in a Unity scene uses the model yet.
 
 ## Build the Android app
 
@@ -54,7 +53,7 @@ node tests/sim.test.js
 
 This runs 20,000-ball checks on the match model: results repeat exactly for the same seed, every delivery is physically sensible, and better timing scores more and loses fewer wickets.
 
-The C# port is checked against the browser version by `unity/Tools/ParityCheck.cs` and `cricket-demo/tests/parity.js`. Both print the same 30,400 lines (5,000 deliveries, 25,000 shots, 400 innings) and the outputs must be identical. See `unity/README.md` for how to run it.
+The C# port is checked against the browser version by `game/Tools/ParityCheck.cs` and `cricket-demo/tests/parity.js`. Both print the same 30,400 lines (5,000 deliveries, 25,000 shots, 400 innings) and the outputs must be identical. See `game/README.md` for how to run it.
 
 ## Versions
 
@@ -88,7 +87,7 @@ Line counts for code written for this project, as of 0.3.0. The bundled three.js
 - [docs/WORKLOG.md](docs/WORKLOG.md): work record, every person adds an entry per session.
 - [docs/DECISIONS.md](docs/DECISIONS.md): decisions and why they were made.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the game is structured and why.
-- [unity/README.md](unity/README.md): what is on the Unity side and how to set it up.
+- [game/README.md](game/README.md): what is in the Unity project and how to run the parity check.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version.
 
 ## Repository layout
@@ -106,10 +105,9 @@ cricket-demo/
   vendor/                 three.js 0.187.0
 game/                     Unity 6.3 LTS project (open in Unity Hub)
   Assets/Editor/          XcricketSetup.cs, project setup and APK build
-unity/
-  Assets/Scripts/Sim/     CricketSim.cs, the match model in C#
-  Assets/Scripts/Data/    MatchData.cs, teams and grounds in C#
-  Tools/                  ParityCheck.cs
+  Assets/Scripts/Core/    Crease.Core assembly: Sim/CricketSim.cs (match model), Data/MatchData.cs (teams, grounds)
+  Assets/Scripts/         Gameplay, Cards, UI, AI (game code, empty so far)
+  Tools/                  ParityCheck.cs (outside Assets, not compiled by Unity)
 docs/
   ARCHITECTURE.md, WORKLOG.md, DECISIONS.md
 CLAUDE.md, VERSION, requirements.txt, CHANGELOG.md

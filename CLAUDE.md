@@ -8,9 +8,9 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 ## Current status
 - Version: see `VERSION` (single source of truth)
 - Browser prototype (`cricket-demo/`): batting, ball model, AI innings, menus, full match work
-- C# match model (`unity/`): ported and parity checked, not yet inside the Unity project
-- Unity project (`game/`): set up, Android APK builds and runs (sample scene only)
-- Next: move the C# match model into `game/`, then 3D scene and batting in Unity
+- C# match model: now in `game/Assets/Scripts/Core` (assembly Crease.Core), compiles in Unity 6.3, parity check passes
+- Unity project (`game/`): Android APK builds and runs (sample scene only, the model is not used in a scene yet)
+- Next: first Unity scene (pitch, batter, ball) driven by CricketSim, batting input
 - iOS module installed, iOS builds not set up yet (need a Mac or Unity Build Automation)
 - Last updated: 2026-11-27 by Ahmed Ali
 
@@ -30,7 +30,7 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 | Person | Area | Files / scenes they own right now |
 |---|---|---|
 | Ahmed Ali (Datix AI) | Project setup, build pipeline | `game/Assets/Editor`, build settings |
-| asher / Hashir (HashirDS) | Browser prototype, C# match model | `cricket-demo/`, `unity/` |
+| asher / Hashir (HashirDS) | Browser prototype, C# match model | `cricket-demo/`, `game/Assets/Scripts/Core` |
 | (third member) | (fill in) | (fill in) |
 
 Unity scenes and prefabs cannot be merged safely. Claim a scene or prefab here before editing it, release it when done.
@@ -44,7 +44,7 @@ Exact versions of every app, language setting, SDK and Unity package are in `req
 
 ## Project layout
 - `cricket-demo/`: browser prototype (three.js). Run: `cd cricket-demo` then `node serve.js`, open http://localhost:5173. Checks: `node tests/sim.test.js`
-- `unity/`: C# match model and data, with a parity check against the browser version (see unity/README.md)
+- `game/Assets/Scripts/Core`: C# match model and data (assembly Crease.Core, no Unity references). Any change to `cricket-demo/sim.js` or `CricketSim.cs` must keep the parity check passing (see game/README.md)
 - `game/`: the Unity project (open this folder in Unity Hub with "Add project from disk")
 - `game/Assets/Art/Models`: Blender `.blend` / `.fbx` files
 - `game/Assets/Scripts/{Gameplay,Cards,UI,AI}`: C# code by area

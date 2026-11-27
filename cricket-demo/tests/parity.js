@@ -1,4 +1,4 @@
-// Prints one line per delivery, shot and innings. unity/Tools/ParityCheck.cs prints the same lines
+// Prints one line per delivery, shot and innings. game/Tools/ParityCheck.cs prints the same lines
 // from the C# port; the two outputs must be identical. Run: node tests/parity.js
 const S = require('../sim.js');
 const D = require('../data.js');

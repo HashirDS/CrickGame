@@ -4,6 +4,9 @@ All notable changes, newest first. Add your changes under [Unreleased] as you wo
 
 ## [Unreleased]
 
+- Moved the C# match model and data from `unity/` into the Unity project at `game/Assets/Scripts/Core` (assembly Crease.Core). It compiles in Unity 6.3 with no errors. `unity/` is removed.
+- Moved the parity check to `game/Tools/ParityCheck.cs`. Re-run after the move: 30,400 lines, no differences. Browser model checks pass.
+
 ## 0.4.0 (2026-11-27)
 
 Merged the xcricket setup work (Datix AI) into this repository.

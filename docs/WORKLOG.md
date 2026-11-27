@@ -14,6 +14,12 @@ Template (copy it):
 
 ---
 
+## 2026-11-27 | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
+- Did: moved the C# match model (CricketSim, MatchData, Crease.Core.asmdef) into game/Assets/Scripts/Core and ParityCheck into game/Tools. Compiled in Unity 6.3 (no errors), re-ran the parity check (30,400 lines, identical) and the browser model checks (pass).
+- Next: first Unity scene driven by CricketSim (pitch, batter, ball), batting input.
+- Problems / blockers: none.
+- Files or scenes touched: game/Assets/Scripts/Core, game/Tools, game/README.md, README.md, CLAUDE.md, cricket-demo/tests/parity.js (comment only)
+
 ## 2026-11-27 | Ahmed Ali (Datix AI) | version 0.4.0
 - Did: merged the xcricket setup (Unity project, build script, team docs) into HashirDS/Game, keeping all of Project Crease 0.3.0. Combined README, CHANGELOG and .gitignore. Moved the repo from datixai/cricgame to HashirDS/Game.
 - Next: move unity/Assets/Scripts (CricketSim, MatchData) into game/Assets/Scripts and check it compiles in Unity 6.3. Agree on the final game name.
