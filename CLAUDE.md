@@ -33,6 +33,7 @@ A mobile cricket game: playable cricket plus a player card collection system (ca
 Unity scenes and prefabs cannot be merged safely. Claim a scene or prefab here before editing it, release it when done.
 
 ## Tools and versions (every PC must match)
+Exact versions of every app, language setting, SDK and Unity package are in `requirements.txt`. Check it when setting up a new PC, and update it (plus CHANGELOG.md and docs/DECISIONS.md) whenever the team agrees to change a version.
 - Unity **6.3 LTS (6000.3.29f1)** with Android Build Support (OpenJDK, Android SDK and NDK). Do not upgrade Unity without team agreement.
 - Android Studio (emulator: Pixel 7, API 35 Google Play image)
 - VS Code with the Unity extension (Unity: Edit > Preferences > External Tools > Visual Studio Code)

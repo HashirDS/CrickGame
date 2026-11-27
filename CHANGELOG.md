@@ -4,6 +4,8 @@ All notable changes to xcricket. Newest first. Format: Added / Changed / Fixed /
 Add your changes under [Unreleased] as you work; they move under a version number at release.
 
 ## [Unreleased]
+### Added
+- requirements.txt with exact versions of all tools, SDKs, language settings and Unity packages
 
 ## [0.1.0] - 2026-11-27
 ### Added
