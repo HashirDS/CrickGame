@@ -21,8 +21,11 @@ public static class XcricketSetup
         PlayerSettings.companyName = "Datix AI";
         PlayerSettings.productName = "xcricket";
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.datixai.xcricket");
-        PlayerSettings.bundleVersion = "0.1.0";
-        PlayerSettings.Android.bundleVersionCode = 1;
+        // Version comes from the repo's VERSION file (MAJOR.MINOR.PATCH)
+        string version = File.ReadAllText("../VERSION").Trim();
+        var parts = System.Array.ConvertAll(version.Split('.'), int.Parse);
+        PlayerSettings.bundleVersion = version;
+        PlayerSettings.Android.bundleVersionCode = parts[0] * 10000 + parts[1] * 100 + parts[2];
 
         // Cricket plays best in landscape
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;

@@ -1,0 +1,65 @@
+# xcricket: team guide (read this first, every session)
+
+Shared guide for everyone working on xcricket (people and Claude). Developed by **Datix AI** and **xactgen**. Repo: github.com/datixai/cricgame (private).
+
+## What this is
+A mobile cricket game: playable cricket plus a player card collection system (cards, squads, shards, gems, seasons, live events). Android first, iOS later.
+
+## Current status
+- Version: see `VERSION` (single source of truth)
+- Phase: project setup done, gameplay not started
+- Platforms: Android builds working (APK tested on Pixel 7 emulator). iOS module installed, iOS builds not set up yet (need a Mac or Unity Build Automation)
+- Last updated: 2026-11-27 by Ahmed Ali
+
+## Start of every work session (everyone)
+1. `git pull` before touching anything.
+2. Read this file, `CHANGELOG.md` (top section) and the last entries of `docs/WORKLOG.md`.
+3. Check the "Who is working on what" table below so two people never edit the same scene or prefab at once.
+
+## End of every work session (everyone)
+1. Add an entry to `docs/WORKLOG.md` (date, name, what you did, what is next, any problems).
+2. Add your changes under `## [Unreleased]` in `CHANGELOG.md`.
+3. Update "Current status" and "Who is working on what" in this file if they changed.
+4. Record any design or technical decision in `docs/DECISIONS.md`.
+5. Commit with your own git identity, then `git pull --rebase` and `git push`.
+
+## Who is working on what
+| Person | Area | Files / scenes they own right now |
+|---|---|---|
+| Ahmed Ali (Datix AI) | Project setup, build pipeline | `game/Assets/Editor`, build settings |
+| (xactgen member) | (fill in) | (fill in) |
+| (third member) | (fill in) | (fill in) |
+
+Unity scenes and prefabs cannot be merged safely. Claim a scene or prefab here before editing it, release it when done.
+
+## Tools and versions (every PC must match)
+- Unity **6.3 LTS (6000.3.29f1)** with Android Build Support (OpenJDK, Android SDK and NDK). Do not upgrade Unity without team agreement.
+- Android Studio (emulator: Pixel 7, API 35 Google Play image)
+- VS Code with the Unity extension (Unity: Edit > Preferences > External Tools > Visual Studio Code)
+- Blender 5.3 for 3D models
+
+## Project layout
+- `game/`: the Unity project (open this folder in Unity Hub with "Add project from disk")
+- `game/Assets/Art/Models`: Blender `.blend` / `.fbx` files
+- `game/Assets/Scripts/{Gameplay,Cards,UI,AI}`: C# code by area
+- `game/Assets/Editor/XcricketSetup.cs`: project setup and APK build (menu: xcricket)
+- `docs/`: WORKLOG.md (daily work record), DECISIONS.md (decisions)
+- `Builds/`: local APK output, never committed
+
+## Build
+Unity menu **xcricket > Build Android APK** writes `Builds/xcricket.apk`. Install on the emulator by dragging the APK onto it, or `adb install -r Builds/xcricket.apk`.
+Settings: package `com.datixai.xcricket`, landscape, IL2CPP, ARM64, min Android 7.0 (API 24).
+
+## Versioning
+- Semantic version in `VERSION`: MAJOR.MINOR.PATCH (0.x while in development).
+  - PATCH: bug fixes. MINOR: new features. MAJOR: public release milestones (1.0.0 = first store release).
+- The build script reads `VERSION` and sets the app version and Android version code automatically. Never set them by hand in Unity.
+- When releasing: move `[Unreleased]` items in `CHANGELOG.md` under the new version with the date, bump `VERSION`, commit, and tag: `git tag v0.2.0` then `git push --tags`.
+
+## Team rules
+- Pull before work, push small and often. Never force push to `main`.
+- Commit as yourself (your own git user.name and email). No AI attribution lines in commits.
+- Never commit secrets: keystores (`*.keystore`, `*.jks`), passwords, API keys. Share them privately.
+- No long dashes (the em dash and en dash characters) in any text, code or docs. Use commas, colons or plain hyphens.
+- Use demo data only. No real player names or likenesses until licences are signed.
+- Large binary files (big textures, audio, models over 50 MB): agree on Git LFS first.

@@ -1,0 +1,21 @@
+# Work log
+
+Every person adds an entry at the END of each work session. Newest entry at the top.
+
+Template (copy it):
+
+```
+## YYYY-MM-DD | Name (company) | version X.Y.Z
+- Did:
+- Next:
+- Problems / blockers:
+- Files or scenes touched:
+```
+
+---
+
+## 2026-11-27 | Ahmed Ali (Datix AI) | version 0.1.0
+- Did: set up the dev PC (Android Studio, Pixel 7 emulator, Unity 6.3 LTS with Android and iOS modules, Blender 5.3, VS Code Unity extension). Created the Unity project, Android build settings and build script. Built the first APK and ran it on the emulator. Added team guide, versioning, changelog and this log.
+- Next: game design document, core batting and bowling prototype, card data model.
+- Problems / blockers: Unity editor and module installs need admin approval on Windows. Unity 6.3 does not support x86_64 Android, so builds are ARM64 only (the emulator runs them fine). iOS builds need a Mac or Unity Build Automation.
+- Files or scenes touched: game/Assets/Editor/XcricketSetup.cs, ProjectSettings, .gitignore, CLAUDE.md, VERSION, CHANGELOG.md, docs/
