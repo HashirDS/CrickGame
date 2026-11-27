@@ -1,0 +1,15 @@
+{
+  "name": "project-crease-web",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Browser build of Project Crease, a 3D cricket game prototype",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node tests/sim.test.js",
+    "parity": "node tests/parity.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

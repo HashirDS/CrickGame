@@ -1,0 +1,6 @@
+{
+  "name": "Crease.Core",
+  "rootNamespace": "Crease",
+  "noEngineReferences": true,
+  "autoReferenced": true
+}

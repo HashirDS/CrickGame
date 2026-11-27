@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Project Crease</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<!-- Home -->
+<section id="home" class="screen">
+  <header class="brand">
+    <div class="logo" data-icon="logo"></div>
+    <div><h1>PROJECT CREASE</h1><p>3D cricket · development build</p></div>
+  </header>
+  <nav class="menu">
+    <button class="card primary" data-go="quick"><span data-icon="bat"></span><b>Quick Match</b><small>Pick teams, ground and overs</small></button>
+    <button class="card" data-go="nets"><span data-icon="nets"></span><b>Practice Nets</b><small>Unlimited balls, no pressure</small></button>
+    <button class="card locked" disabled><span data-icon="trophy"></span><b>Tournament</b><small>Planned</small></button>
+    <button class="card locked" disabled><span data-icon="career"></span><b>Career</b><small>Planned</small></button>
+    <button class="card locked" disabled><span data-icon="online"></span><b>Online 1v1</b><small>Planned · needs server</small></button>
+  </nav>
+</section>
+
+<!-- Match setup -->
+<section id="setup" class="screen" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><button class="icon-btn" data-go="home" aria-label="Back"><span data-icon="back"></span></button><h2 id="setupTitle">Quick Match</h2></div>
+    <h3>Your team</h3><div class="row" id="pickTeam"></div>
+    <div id="oppBlock"><h3>Opponent</h3><div class="row" id="pickOpp"></div></div>
+    <h3>Ground</h3><div class="row" id="pickStadium"></div>
+    <div class="split">
+      <div id="oversBlock"><h3>Overs</h3><div class="row" id="pickOvers"></div></div>
+      <div><h3>Difficulty</h3><div class="row" id="pickDiff"></div></div>
+    </div>
+    <button class="cta" id="startBtn">Go to toss</button>
+  </div>
+</section>
+
+<!-- Toss -->
+<section id="toss" class="screen" hidden>
+  <div class="sheet narrow center">
+    <h2>Toss</h2>
+    <div id="coin" class="coin"><span data-icon="coin"></span></div>
+    <p id="tossText">Call it.</p>
+    <div class="row center" id="tossCall"><button class="chip big" data-call="heads">Heads</button><button class="chip big" data-call="tails">Tails</button></div>
+    <div class="row center" id="tossChoice" hidden><button class="chip big" data-choice="bat">Bat first</button><button class="chip big" data-choice="bowl">Bowl first</button></div>
+    <button class="cta" id="tossGo" hidden>Start innings</button>
+  </div>
+</section>
+
+<!-- In-match HUD -->
+<section id="hud" hidden>
+  <div class="scorecard">
+    <div class="sc-main"><span class="kit" id="kitDot"></span><b id="scTeam"></b><span id="scScore"></span><em id="scOvers"></em></div>
+    <div class="sc-sub" id="scTarget"></div>
+    <div class="sc-sub" id="scBatter"></div>
+    <div class="chips" id="overChips"></div>
+  </div>
+  <div class="sidecard">
+    <button class="icon-btn" id="pauseBtn" aria-label="Pause"><span data-icon="pause"></span></button>
+    <div id="bowlerName"></div>
+    <div id="ballInfo" class="dim"></div>
+    <canvas id="wheel" width="220" height="220"></canvas>
+    <div class="dim" id="groundInfo"></div>
+  </div>
+
+  <div id="banner" hidden><div id="bannerMain"></div><div id="bannerLine"></div></div>
+
+  <div class="meter" id="meter">
+    <div class="meter-bar"><i class="z-edge"></i><i class="z-good"></i><i class="z-perfect"></i><span id="meterMark" hidden></span></div>
+    <div class="meter-labels"><span>EARLY</span><b id="meterText">Timing</b><span>LATE</span></div>
+  </div>
+
+  <div class="pad left">
+    <button class="round" id="loft"><span data-icon="loft"></span><small>Loft</small></button>
+    <button class="round" data-shot="defend"><span data-icon="defend"></span><small>Defend</small></button>
+  </div>
+  <div class="pad wheel" id="shotWheel">
+    <button class="round" data-shot="pull" style="--a:-90"><span data-shot-icon="-95"></span><small>Pull</small></button>
+    <button class="round" data-shot="flick" style="--a:-45"><span data-shot-icon="-45"></span><small>Flick</small></button>
+    <button class="round" data-shot="straight" style="--a:0"><span data-shot-icon="0"></span><small>Drive</small></button>
+    <button class="round" data-shot="cover" style="--a:45"><span data-shot-icon="50"></span><small>Cover</small></button>
+    <button class="round" data-shot="cut" style="--a:90"><span data-shot-icon="95"></span><small>Cut</small></button>
+  </div>
+</section>
+
+<!-- Overlays -->
+<section id="inter" class="screen dimmed" hidden>
+  <div class="sheet narrow center"><h2 id="interTitle"></h2><p id="interText"></p><button class="cta" id="interGo">Continue</button></div>
+</section>
+<section id="pause" class="screen dimmed" hidden>
+  <div class="sheet narrow center"><h2>Paused</h2>
+    <p class="dim">Keys: A pull · S flick · W drive · D cover · E cut · Space defend · L loft</p>
+    <button class="cta" id="resumeBtn">Resume</button><button class="chip big" data-go="home">Quit to menu</button></div>
+</section>
+<section id="result" class="screen dimmed" hidden>
+  <div class="sheet narrow center"><div data-icon="trophy" class="big-icon"></div><h2 id="resTitle"></h2><p id="resText"></p>
+    <div class="stats" id="resStats"></div>
+    <button class="cta" id="againBtn">Play again</button><button class="chip big" data-go="home">Main menu</button></div>
+</section>
+
+<div id="fatal" hidden></div>
+
+<script src="sim.js"></script>
+<script src="characters.js"></script>
+<script src="data.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

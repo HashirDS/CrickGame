@@ -1,0 +1,13 @@
+node_modules/
+.claude/
+research_notes/
+reports/
+# Unity
+unity/Library/
+unity/Temp/
+unity/Obj/
+unity/Logs/
+unity/UserSettings/
+*.csproj
+*.sln
+*.exe
