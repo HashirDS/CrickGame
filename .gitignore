@@ -45,3 +45,6 @@ Builds/
 # OS
 Thumbs.db
 .DS_Store
+
+# Pictures saved by the play-mode test
+game/Captures/

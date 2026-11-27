@@ -6,6 +6,9 @@ All notable changes, newest first. Add your changes under [Unreleased] as you wo
 
 - Moved the C# match model and data from `unity/` into the Unity project at `game/Assets/Scripts/Core` (assembly Crease.Core). It compiles in Unity 6.3 with no errors. `unity/` is removed.
 - Moved the parity check to `game/Tools/ParityCheck.cs`. Re-run after the move: 30,400 lines, no differences. Browser model checks pass.
+- Added a first playable scene in Unity (`game/Assets/Scripts/Gameplay/MatchController.cs`): a five-over batting innings on a pitch built from placeholder shapes, with a batting camera and a camera that follows the ball after a hit. It builds itself when Play is pressed, in any scene, so no scene file was edited.
+- Added Unity tests in `game/Assets/Tests`: 12 edit-mode tests that check the match model against results from the browser version, and a play-mode test that bats through an over and saves pictures to `game/Captures`. All pass in Unity 6.3.
+- Not done yet: no APK has been built with the new scene, and the scene's buttons and score display have not been checked by eye.
 
 ## 0.4.0 (2026-11-27)
 

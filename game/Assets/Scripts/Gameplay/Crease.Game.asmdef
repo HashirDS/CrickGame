@@ -1,0 +1,6 @@
+{
+  "name": "Crease.Game",
+  "rootNamespace": "Crease.Game",
+  "references": ["Crease.Core", "Unity.InputSystem"],
+  "autoReferenced": true
+}

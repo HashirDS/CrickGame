@@ -14,6 +14,12 @@ Template:
 
 ---
 
+## D-005 | 2026-11-27 | First Unity scene is built in code, not in a scene file
+- Decided by: asher
+- Decision: MatchController builds the pitch, players, ball and camera from primitives when Play starts, in whatever scene is open. No scene or prefab was edited.
+- Why: scenes and prefabs cannot be merged safely between people, and no art assets exist yet. Building in code lets the gameplay loop be tested now and replaced piece by piece.
+- Alternatives considered: hand-built scene with prefabs (merge conflicts, and nothing to put in it yet).
+
 ## D-004 | 2026-11-27 | Android first, iOS later
 - Decided by: Ahmed Ali
 - Decision: build and test on Android first. iOS module installed, iOS builds later via Unity Build Automation or a Mac.

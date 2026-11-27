@@ -14,6 +14,12 @@ Template (copy it):
 
 ---
 
+## 2026-11-27 | asher (HashirDS) | version 0.4.0 (unreleased work)
+- Did: added the first Unity scene driven by CricketSim (MatchController: pitch, stumps, stands, batter, bowler, fielders, ball, batting camera and follow camera, keyboard and on-screen shot buttons), all built in code from placeholder shapes. Added 12 edit-mode tests and 1 play-mode test; all pass in Unity 6.3. Re-ran the parity check (30,400 lines, identical) and the browser model checks (pass).
+- Next: build an APK with the batting scene and run it on the emulator. Replace the placeholder figures and the immediate-mode HUD. Menus and toss in Unity.
+- Problems / blockers: the project fails to import from a deeply nested folder (Windows path-length limit), so keep the repo in a short path. I had made the same move of the match model into game/ at the same time as Ahmed; his version is the one kept. A tag named v0.4.0 that I pushed by mistake, on a commit that was never on main, is deleted.
+- Files or scenes touched: game/Assets/Scripts/Gameplay, game/Assets/Tests, README.md, CHANGELOG.md, CLAUDE.md, docs/. No scenes or prefabs edited.
+
 ## 2026-11-27 | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
 - Did: moved the C# match model (CricketSim, MatchData, Crease.Core.asmdef) into game/Assets/Scripts/Core and ParityCheck into game/Tools. Compiled in Unity 6.3 (no errors), re-ran the parity check (30,400 lines, identical) and the browser model checks (pass).
 - Next: first Unity scene driven by CricketSim (pitch, batter, ball), batting input.

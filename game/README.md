@@ -7,13 +7,15 @@ Unity 6.3 LTS (6000.3.29f1) project, URP. Open this folder (`game/`) in Unity Hu
 - `Assets/Scripts/Core/Sim/CricketSim.cs`: the match model (ball flight, shot timing, outcomes, AI innings). Pure C#, no Unity types, so the same file can run on a server.
 - `Assets/Scripts/Core/Data/MatchData.cs`: teams, players, grounds and difficulty levels. All names are invented.
 - `Assets/Scripts/Core/Crease.Core.asmdef`: keeps the two files above in an assembly with no engine references.
-- `Assets/Scripts/{Gameplay,Cards,UI,AI}`: game code that uses the core model (empty so far).
+- `Assets/Scripts/Gameplay/MatchController.cs`: the first playable scene. On Play it builds a pitch, stumps, stands, batter, bowler, fielders, ball and camera from primitives and runs a five-over batting innings against the AI side's bowlers. It asks `CricketSim` for every outcome. Keys: A pull, S flick, W drive, D cover, E cut, Space defend, L loft, Enter new innings.
+- `Assets/Scripts/{Cards,UI,AI}`: empty so far.
+- `Assets/Tests`: edit-mode tests for the match model (expected values come from the browser version) and a play-mode test that bats through one over and saves three pictures to `Captures/`. Run them from Window, General, Test Runner.
 - `Assets/Editor/XcricketSetup.cs`: project setup and Android APK build (menu: xcricket).
 - `Tools/ParityCheck.cs`: prints 30,400 lines of deliveries, shots and innings. `cricket-demo/tests/parity.js` prints the same lines from the browser version. They must be identical. It sits outside `Assets` so Unity does not compile it.
 
 ## Not here yet
 
-Scenes, the stadium, player models, animation, cameras, input and menus. Those are built in `cricket-demo` for the browser and still have to be rebuilt in Unity.
+Real player models and animation (players are capsules), a proper UI (the score and shot buttons use Unity's immediate-mode GUI), a real stadium, menus, toss, the opposition innings on screen, bowling, moving fielders and sound. Most of these exist in `cricket-demo` for the browser and still have to be rebuilt in Unity.
 
 ## Re-running the parity check (Windows)
 

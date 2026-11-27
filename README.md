@@ -7,25 +7,31 @@ Developed by **Datix AI** and **xactgen**. Team members: read [CLAUDE.md](CLAUDE
 Two things live in this repository:
 
 - `cricket-demo/`: a playable browser build. It is the working prototype for gameplay, match flow and controls.
-- `game/`: the Unity 6.3 LTS project (URP) with Android build setup, and the C# match model and game data in `game/Assets/Scripts/Core`. Open this folder in Unity Hub.
+- `game/`: the Unity 6.3 LTS project (URP) with Android build setup, the C# match model and game data in `game/Assets/Scripts/Core`, tests, and a first playable batting scene built from placeholder shapes. Open this folder in Unity Hub.
 
 Every team, player, ground and sponsor name in the game is invented. No real player, team or tournament is used.
+
+![First playable scene in Unity](docs/unity-first-slice.png)
+
+*The first Unity scene, captured by the automated play test. Players are placeholder shapes.*
 
 ## What works today
 
 | Area | Browser build | Unity |
 |---|---|---|
-| Ball model (swing, bounce, turn, pitch conditions) | Yes | Yes, as C# |
-| Batting: six shots, loft, timing windows | Yes | Yes, as C# (rules only) |
-| AI innings | Yes | Yes, as C# |
-| Teams, grounds, difficulty data | Yes | Yes, as C# |
-| 3D stadiums, players, cameras | Yes | Not started |
-| Menus, toss, full match, practice nets | Yes | Not started |
+| Ball model (swing, bounce, turn, pitch conditions) | Yes | Yes |
+| Batting: six shots, loft, timing windows | Yes | Yes |
+| AI innings | Yes | Model only, not shown on screen |
+| Teams, grounds, difficulty data | Yes | Yes |
+| Pitch, stumps, ball, cameras | Yes | Yes, placeholder shapes |
+| Players | Shared skeleton with poses | Placeholder capsules, no animation |
+| Stadiums | Three, with crowd and lighting | One, a plain ring of stands |
+| Menus, toss, full match, practice nets | Yes | No. One five-over batting innings only |
 | Playable bowling | No | No |
 | Moving fielders, running between wickets | No | No |
 | Online play, accounts, server | No | No |
 
-The `game/` Unity project compiles the C# match model (assembly `Crease.Core`) and builds an Android APK (sample scene only, ran on a Pixel 7 emulator). Nothing in a Unity scene uses the model yet.
+The `game/` Unity project compiles the C# match model (assembly `Crease.Core`) and builds an Android APK (the earlier build, with the sample scene only, ran on a Pixel 7 emulator). A first batting scene now uses the model: press Play in any scene and the match builds itself. It has been run in the editor by an automated test that bats through an over. Its on-screen buttons and score display have not been checked by eye, and no APK has been built since the scene was added.
 
 ## Build the Android app
 
@@ -55,6 +61,8 @@ This runs 20,000-ball checks on the match model: results repeat exactly for the 
 
 The C# port is checked against the browser version by `game/Tools/ParityCheck.cs` and `cricket-demo/tests/parity.js`. Both print the same 30,400 lines (5,000 deliveries, 25,000 shots, 400 innings) and the outputs must be identical. See `game/README.md` for how to run it.
 
+The Unity project has its own tests in `game/Assets/Tests` (Unity Test Runner): 12 edit-mode tests that check the match model against known results from the browser version, and 1 play-mode test that starts the match, bats through an over and saves three pictures to `game/Captures`.
+
 ## Versions
 
 | Component | Version |
@@ -63,22 +71,24 @@ The C# port is checked against the browser version by `game/Tools/ParityCheck.cs
 | Unity editor for `game/` | 6000.3.29f1 (6.3 LTS); all tool versions in requirements.txt |
 | three.js (bundled in `cricket-demo/vendor`, MIT licence) | 0.187.0 |
 | Node.js used for the local server and checks | 26.13.1 |
-| Unity target | Unity 6 (LTS), URP |
+| Universal Render Pipeline | 17.3.0 |
+| Unity Input System | 1.20.1 |
+| Unity Test Framework | 1.6.0 |
 | C# compiler used for the parity check | .NET Framework 4 `csc` (the code avoids newer C# syntax so it also compiles there) |
 
 History is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Languages
 
-Line counts for code written for this project, as of 0.3.0. The bundled three.js library (80,699 lines) is not counted.
+Line counts for code written for this project, after 0.4.0. Not counted: the bundled three.js library (80,699 lines) and the files Unity generates from its project template.
 
 | Language | Files | Lines | Used for |
 |---|---|---|---|
 | JavaScript | 8 | 1,332 | Browser game, match model, checks, local server |
-| C# | 3 | 556 | Match model and data for Unity, parity check |
+| C# | 7 | 1,179 | Unity match model, data, first scene, tests, build script, parity check |
 | CSS | 1 | 117 | Menus and in-match interface |
 | HTML | 1 | 113 | Page structure and screens |
-| **Total** | **13** | **2,118** | |
+| **Total** | **17** | **2,741** | |
 
 ## Documentation
 
@@ -106,7 +116,9 @@ cricket-demo/
 game/                     Unity 6.3 LTS project (open in Unity Hub)
   Assets/Editor/          XcricketSetup.cs, project setup and APK build
   Assets/Scripts/Core/    Crease.Core assembly: Sim/CricketSim.cs (match model), Data/MatchData.cs (teams, grounds)
-  Assets/Scripts/         Gameplay, Cards, UI, AI (game code, empty so far)
+  Assets/Scripts/Gameplay/  MatchController.cs, the first playable batting scene
+  Assets/Scripts/         Cards, UI, AI (empty so far)
+  Assets/Tests/           edit-mode and play-mode tests
   Tools/                  ParityCheck.cs (outside Assets, not compiled by Unity)
 docs/
   ARCHITECTURE.md, WORKLOG.md, DECISIONS.md

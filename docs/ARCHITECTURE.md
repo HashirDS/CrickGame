@@ -7,7 +7,7 @@ Project Crease is split into three layers. Each one can be replaced without touc
     |
   model     ball flight, shot timing, outcomes, AI     sim.js  / CricketSim.cs
     |
-  view      stadium, players, cameras, menus, input    render3d.js, main.js (browser); Unity scenes (not built yet)
+  view      stadium, players, cameras, menus, input    render3d.js, main.js (browser); MatchController.cs (Unity)
 ```
 
 ## 1. The match model decides everything
@@ -52,4 +52,4 @@ home -> setup (teams, ground, overs, difficulty) -> toss
 - A server. The model is written so one can verify every ball, but none exists.
 - Playable bowling, moving fielders and running between wickets.
 - Sculpted player models, faces and motion capture.
-- Anything inside the Unity editor.
+- In Unity: menus, toss, real player models, animation and a proper UI. The Unity scene is a first batting slice built from placeholder shapes.
