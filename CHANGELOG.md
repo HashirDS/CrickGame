@@ -8,7 +8,9 @@ All notable changes, newest first. Add your changes under [Unreleased] as you wo
 - Moved the parity check to `game/Tools/ParityCheck.cs`. Re-run after the move: 30,400 lines, no differences. Browser model checks pass.
 - Added a first playable scene in Unity (`game/Assets/Scripts/Gameplay/MatchController.cs`): a five-over batting innings on a pitch built from placeholder shapes, with a batting camera and a camera that follows the ball after a hit. It builds itself when Play is pressed, in any scene, so no scene file was edited.
 - Added Unity tests in `game/Assets/Tests`: 12 edit-mode tests that check the match model against results from the browser version, and a play-mode test that bats through an over and saves pictures to `game/Captures`. All pass in Unity 6.3.
-- Not done yet: no APK has been built with the new scene, and the scene's buttons and score display have not been checked by eye.
+- Built an Android APK with the batting scene (62.7 MB, development build) and ran it on an emulator (Medium Phone, API 37, ARM64 through translation). The scene, score card and shot buttons all show, and the innings advances.
+- Fixed: the whole 3D scene was magenta in the Android build. Shapes made with GameObject.CreatePrimitive get Unity's built-in default material, which has no URP shader in a player build. The scene now uses `game/Assets/Resources/Crease/PlaceholderLit.mat` (URP Lit). The editor menu xcricket > Create Placeholder Material recreates it if it is ever missing.
+- Not done yet: not tried on a real phone, so frame rate and touch timing are unknown (the emulator ran it far too slowly to judge). The score card text is small on a phone screen.
 
 ## 0.4.0 (2026-11-27)
 

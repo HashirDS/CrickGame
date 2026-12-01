@@ -14,6 +14,12 @@ Template (copy it):
 
 ---
 
+## 2026-12-01 | asher (HashirDS) | version 0.4.0 (unreleased work)
+- Did: re-ran the Unity tests after the merge (12 edit-mode, 1 play-mode, all pass). Built the APK with the batting scene using xcricket > Build Android APK from the command line and ran it on the Medium Phone API 37 emulator. Found and fixed a magenta scene (missing shader on runtime primitives) by adding a URP Lit material in Resources. Rebuilt, reinstalled, confirmed the scene, score card and buttons show and the innings advances.
+- Next: try the APK on a real Android phone for frame rate and touch timing. Replace the immediate-mode HUD with a proper UI sized for phones. Menus and toss in Unity.
+- Problems / blockers: Unity batch runs fail with "No valid Unity Editor license" unless Unity Hub is open and signed in. The emulator hung on first start and needed a cold boot with software graphics (-no-snapshot -gpu swiftshader_indirect); it is then very slow and Android shows "Pixel Launcher isn't responding" pop-ups that are not caused by the game. Building changes ProjectSettings.asset and the two RP assets locally; I did not commit those, they are Ahmed's area.
+- Files or scenes touched: game/Assets/Scripts/Gameplay (MatchController.cs, Editor/), game/Assets/Resources/Crease, README.md, CHANGELOG.md, CLAUDE.md, docs/. No scenes or prefabs edited.
+
 ## 2026-11-27 | asher (HashirDS) | version 0.4.0 (unreleased work)
 - Did: added the first Unity scene driven by CricketSim (MatchController: pitch, stumps, stands, batter, bowler, fielders, ball, batting camera and follow camera, keyboard and on-screen shot buttons), all built in code from placeholder shapes. Added 12 edit-mode tests and 1 play-mode test; all pass in Unity 6.3. Re-ran the parity check (30,400 lines, identical) and the browser model checks (pass).
 - Next: build an APK with the batting scene and run it on the emulator. Replace the placeholder figures and the immediate-mode HUD. Menus and toss in Unity.

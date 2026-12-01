@@ -15,6 +15,10 @@ Every team, player, ground and sponsor name in the game is invented. No real pla
 
 *The first Unity scene, captured by the automated play test. Players are placeholder shapes.*
 
+![The same scene running on Android](docs/android-first-run.png)
+
+*The Android build running on an emulator, with the placeholder score card and shot buttons.*
+
 ## What works today
 
 | Area | Browser build | Unity |
@@ -31,7 +35,7 @@ Every team, player, ground and sponsor name in the game is invented. No real pla
 | Moving fielders, running between wickets | No | No |
 | Online play, accounts, server | No | No |
 
-The `game/` Unity project compiles the C# match model (assembly `Crease.Core`) and builds an Android APK (the earlier build, with the sample scene only, ran on a Pixel 7 emulator). A first batting scene now uses the model: press Play in any scene and the match builds itself. It has been run in the editor by an automated test that bats through an over. Its on-screen buttons and score display have not been checked by eye, and no APK has been built since the scene was added.
+The `game/` Unity project compiles the C# match model (assembly `Crease.Core`) and builds an Android APK (the earlier build, with the sample scene only, ran on a Pixel 7 emulator). A first batting scene now uses the model: press Play in any scene and the match builds itself. It has been run in the editor by an automated test that bats through an over, and as an Android APK on an emulator, where the scene, score card and shot buttons show and the innings advances. It has not been tried on a real phone, so frame rate and touch timing are unknown.
 
 ## Build the Android app
 

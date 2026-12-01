@@ -82,6 +82,8 @@ namespace Crease.Game
             go.name = name;
             Destroy(go.GetComponent<Collider>());
             var r = go.GetComponent<Renderer>();
+            // The material asset is used so shapes render correctly in player builds (see CreaseAssets.cs).
+            if (baseMat == null) baseMat = Resources.Load<Material>("Crease/PlaceholderLit");
             if (baseMat == null) baseMat = r.sharedMaterial;
             r.material = new Material(baseMat) { color = color };
             go.transform.SetParent(parent != null ? parent : transform, false);
@@ -387,7 +389,7 @@ namespace Crease.Game
                 var r = new Rect(w - 190 + Mathf.Sin(a) * 130 - 52, 640 - Mathf.Cos(a) * 110 - 28, 104, 56);
                 if (GUI.RepeatButton(r, names[i], btn)) Press(shots[i]);
             }
-            if (GUI.RepeatButton(new Rect(20, 640, 130, 56), "Defend (Space)", btn)) Press(Shot.Defend);
+            if (GUI.RepeatButton(new Rect(20, 640, 130, 56), "Defend", btn)) Press(Shot.Defend);
             if (GUI.Button(new Rect(160, 640, 130, 56), loft ? "Loft: ON (L)" : "Loft: off (L)", btn)) loft = !loft;
         }
     }

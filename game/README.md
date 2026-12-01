@@ -8,6 +8,7 @@ Unity 6.3 LTS (6000.3.29f1) project, URP. Open this folder (`game/`) in Unity Hu
 - `Assets/Scripts/Core/Data/MatchData.cs`: teams, players, grounds and difficulty levels. All names are invented.
 - `Assets/Scripts/Core/Crease.Core.asmdef`: keeps the two files above in an assembly with no engine references.
 - `Assets/Scripts/Gameplay/MatchController.cs`: the first playable scene. On Play it builds a pitch, stumps, stands, batter, bowler, fielders, ball and camera from primitives and runs a five-over batting innings against the AI side's bowlers. It asks `CricketSim` for every outcome. Keys: A pull, S flick, W drive, D cover, E cut, Space defend, L loft, Enter new innings.
+- `Assets/Resources/Crease/PlaceholderLit.mat`: the URP Lit material every placeholder shape uses. Without it the scene is magenta in Android builds. `Assets/Scripts/Gameplay/Editor/CreaseAssets.cs` recreates it (menu: xcricket > Create Placeholder Material).
 - `Assets/Scripts/{Cards,UI,AI}`: empty so far.
 - `Assets/Tests`: edit-mode tests for the match model (expected values come from the browser version) and a play-mode test that bats through one over and saves three pictures to `Captures/`. Run them from Window, General, Test Runner.
 - `Assets/Editor/XcricketSetup.cs`: project setup and Android APK build (menu: xcricket).

@@ -1,0 +1,7 @@
+{
+  "name": "Crease.Game.Editor",
+  "rootNamespace": "Crease.Game.EditorTools",
+  "references": ["Crease.Game"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}
