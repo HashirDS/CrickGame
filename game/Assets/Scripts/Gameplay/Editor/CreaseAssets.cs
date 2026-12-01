@@ -1,7 +1,8 @@
-// Creates the material the placeholder scene uses. Shapes made with GameObject.CreatePrimitive
-// get Unity's built-in default material, which renders magenta in a URP player build. A material
-// asset in Resources that uses the URP Lit shader is always included in the build.
-// Run from the menu: xcricket > Create Placeholder Material (only needed if the asset is missing).
+// Creates the materials the code-built scene uses. Shapes made with GameObject.CreatePrimitive get
+// Unity's built-in default material, which renders magenta in a URP player build, and materials made
+// from scratch at run time can lose their shader in a build. Material assets in Resources are always
+// included, so the scene copies these instead.
+// Run from the menu: xcricket > Create Placeholder Materials (only needed if the assets are missing).
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -10,19 +11,26 @@ namespace Crease.Game.EditorTools
 {
     public static class CreaseAssets
     {
-        public const string MaterialPath = "Assets/Resources/Crease/PlaceholderLit.mat";
+        public const string LitPath = "Assets/Resources/Crease/PlaceholderLit.mat";
+        public const string UnlitPath = "Assets/Resources/Crease/PlaceholderUnlit.mat";
 
-        [MenuItem("xcricket/Create Placeholder Material")]
+        [MenuItem("xcricket/Create Placeholder Materials")]
         public static void CreatePlaceholderMaterial()
         {
-            Shader lit = Shader.Find("Universal Render Pipeline/Lit");
-            if (lit == null) throw new System.InvalidOperationException("URP Lit shader not found");
-            Directory.CreateDirectory(Path.GetDirectoryName(MaterialPath));
-            var existing = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
-            if (existing == null) AssetDatabase.CreateAsset(new Material(lit) { name = "PlaceholderLit" }, MaterialPath);
-            else existing.shader = lit;
+            Make(LitPath, "Universal Render Pipeline/Lit");
+            Make(UnlitPath, "Universal Render Pipeline/Unlit");
             AssetDatabase.SaveAssets();
-            Debug.Log("xcricket: placeholder material ready at " + MaterialPath);
+            Debug.Log("xcricket: placeholder materials ready");
+        }
+
+        static void Make(string path, string shaderName)
+        {
+            Shader shader = Shader.Find(shaderName);
+            if (shader == null) throw new System.InvalidOperationException(shaderName + " shader not found");
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (existing == null) AssetDatabase.CreateAsset(new Material(shader) { name = Path.GetFileNameWithoutExtension(path) }, path);
+            else existing.shader = shader;
         }
     }
 }

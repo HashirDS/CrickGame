@@ -11,9 +11,13 @@ Two things live in this repository:
 
 Every team, player, ground and sponsor name in the game is invented. No real player, team or tournament is used.
 
-![First playable scene in Unity](docs/unity-first-slice.png)
+![Stadium and players in Unity](docs/unity-stadium.png)
 
-*The first Unity scene, captured by the automated play test. Players are placeholder shapes.*
+*The Unity scene: code-built stadium, broadcast lighting and jointed placeholder players, captured by the automated play test.*
+
+![In-match interface](docs/unity-hud.png)
+
+*The in-match interface: score card, result banner, timing meter and thumb-sized shot buttons.*
 
 ![The same scene running on Android](docs/android-first-run.png)
 
@@ -28,8 +32,9 @@ Every team, player, ground and sponsor name in the game is invented. No real pla
 | AI innings | Yes | Model only, not shown on screen |
 | Teams, grounds, difficulty data | Yes | Yes |
 | Pitch, stumps, ball, cameras | Yes | Yes, placeholder shapes |
-| Players | Shared skeleton with poses | Placeholder capsules, no animation |
-| Stadiums | Three, with crowd and lighting | One, a plain ring of stands |
+| Players | Shared skeleton with poses | Same skeleton and poses, jointed placeholder rig |
+| Stadiums | Three, with crowd and lighting | One, two-tier stands, crowd, roof, floodlights, boards, broadcast grade |
+| In-match interface | Yes | Yes: score card, banner, timing meter, shot buttons, end panel |
 | Menus, toss, full match, practice nets | Yes | No. One five-over batting innings only |
 | Playable bowling | No | No |
 | Moving fielders, running between wickets | No | No |

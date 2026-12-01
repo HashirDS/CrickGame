@@ -11,9 +11,10 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 - C# match model: now in `game/Assets/Scripts/Core` (assembly Crease.Core), compiles in Unity 6.3, parity check passes
 - Unity project (`game/`): Android APK builds and runs with the batting scene (62.7 MB development build, checked on the Medium Phone API 37 emulator on 2026-12-01)
 - First Unity scene: `game/Assets/Scripts/Gameplay/MatchController.cs` builds a pitch, batter, bowler, ball and camera from placeholder shapes on Play and runs a five-over batting innings driven by CricketSim. 12 edit-mode tests and 1 play-mode test pass
-- Next: try the APK on a real Android phone (frame rate, touch timing); replace the immediate-mode HUD with a proper UI sized for phones; replace the placeholder figures; menus and toss in Unity
+- In-match UI (`game/Assets/Scripts/UI`), code-built stadium with broadcast lighting, and jointed player rigs are in. Players are still placeholder rigs, not human models
+- Next: try the APK on a real Android phone (frame rate, touch timing); rigged human models with animation clips; menus, toss and team selection in Unity
 - Unity batch commands (tests, builds) need Unity Hub open and signed in, or they stop with "No valid Unity Editor license"
-- Shapes made at run time must use `game/Assets/Resources/Crease/PlaceholderLit.mat`, not the default primitive material, which renders magenta in Android builds
+- Shapes made at run time must use `game/Assets/Resources/Crease/PlaceholderLit.mat` (or PlaceholderUnlit.mat), not the default primitive material, which renders magenta in Android builds
 - iOS module installed, iOS builds not set up yet (need a Mac or Unity Build Automation)
 - Last updated: 2026-12-01 by asher
 
@@ -33,7 +34,7 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 | Person | Area | Files / scenes they own right now |
 |---|---|---|
 | Ahmed Ali (Datix AI) | Project setup, build pipeline | `game/Assets/Editor`, build settings |
-| asher / Hashir (HashirDS) | Browser prototype, C# match model, first Unity batting scene | `cricket-demo/`, `game/Assets/Scripts/Core`, `game/Assets/Scripts/Gameplay`, `game/Assets/Tests` |
+| asher / Hashir (HashirDS) | Browser prototype, C# match model, Unity batting scene, in-match UI, stadium look | `cricket-demo/`, `game/Assets/Scripts/Core`, `game/Assets/Scripts/Gameplay`, `game/Assets/Scripts/UI`, `game/Assets/Tests` |
 | (third member) | (fill in) | (fill in) |
 
 Unity scenes and prefabs cannot be merged safely. Claim a scene or prefab here before editing it, release it when done.

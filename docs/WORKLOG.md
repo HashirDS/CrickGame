@@ -14,6 +14,12 @@ Template (copy it):
 
 ---
 
+## 2026-12-01 (afternoon) | asher (HashirDS) | version 0.4.0 (unreleased work)
+- Did: new uGUI interface (Crease.UI), code-built stadium and broadcast lighting, jointed player rigs replacing capsules. Play test now bats a whole innings through the real buttons. Checked the interface on the API 37 emulator: it renders, and touch works (Loft toggled).
+- Next: try on a real phone for frame rate; replace the rig with rigged human models and animation clips; menus, toss and team selection in Unity; study a top mobile sports game for structure and flow.
+- Problems / blockers: development builds open URP's Rendering Debugger on fast taps, now disabled in code. Realistic players need 3D model files from outside the project (rigged humans plus animation); not decided yet.
+- Files or scenes touched: game/Assets/Scripts/UI (new), game/Assets/Scripts/Gameplay (Presentation/ new, MatchController.cs), game/Assets/Resources/Crease, game/Assets/Tests/Play. No scenes or prefabs edited.
+
 ## 2026-12-01 | asher (HashirDS) | version 0.4.0 (unreleased work)
 - Did: re-ran the Unity tests after the merge (12 edit-mode, 1 play-mode, all pass). Built the APK with the batting scene using xcricket > Build Android APK from the command line and ran it on the Medium Phone API 37 emulator. Found and fixed a magenta scene (missing shader on runtime primitives) by adding a URP Lit material in Resources. Rebuilt, reinstalled, confirmed the scene, score card and buttons show and the innings advances.
 - Next: try the APK on a real Android phone for frame rate and touch timing. Replace the immediate-mode HUD with a proper UI sized for phones. Menus and toss in Unity.

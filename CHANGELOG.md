@@ -4,6 +4,12 @@ All notable changes, newest first. Add your changes under [Unreleased] as you wo
 
 ## [Unreleased]
 
+- New in-match interface (game/Assets/Scripts/UI, assembly Crease.UI), built with uGUI and sized for landscape phones: score card with ball-by-ball chips, bowler card, result banner with commentary, a timing meter whose zones come from the match model's timing windows, round shot buttons that fire on touch-down with arrows pointing where each shot goes, a loft toggle, shot assist highlight and an end-of-innings panel with Play again. Replaces the immediate-mode placeholder.
+- New stadium and look (game/Assets/Scripts/Gameplay/Presentation): two-tier stands with a painted crowd, roof, floodlight towers, 32 sponsor boards, sight screen, sky dome, a striped outfield and a worn pitch, all generated in code. Sun with soft shadows, sky-coloured ambient light, FXAA and a broadcast grade (ACES tone mapping, bloom, contrast, vignette).
+- Players are now jointed rigs on the shared skeleton ported from the browser build (legs, pads, boots, torso, arms, gloves, head, hair, cap or helmet with grille, bat), with stance, backlift, shot, run-up, delivery and follow-through poses. Still placeholders until rigged models arrive.
+- The on-device Rendering Debugger is turned off; fast tapping opened it in development builds.
+- The play-mode test now plays a whole innings through the real on-screen buttons, checks the score card and end panel, and tests Play again and Loft.
+
 - Moved the C# match model and data from `unity/` into the Unity project at `game/Assets/Scripts/Core` (assembly Crease.Core). It compiles in Unity 6.3 with no errors. `unity/` is removed.
 - Moved the parity check to `game/Tools/ParityCheck.cs`. Re-run after the move: 30,400 lines, no differences. Browser model checks pass.
 - Added a first playable scene in Unity (`game/Assets/Scripts/Gameplay/MatchController.cs`): a five-over batting innings on a pitch built from placeholder shapes, with a batting camera and a camera that follows the ball after a hit. It builds itself when Play is pressed, in any scene, so no scene file was edited.

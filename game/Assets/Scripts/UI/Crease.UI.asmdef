@@ -1,0 +1,6 @@
+{
+  "name": "Crease.UI",
+  "rootNamespace": "Crease.UI",
+  "references": ["Crease.Core", "Crease.Game", "Unity.InputSystem", "UnityEngine.UI", "Unity.RenderPipelines.Core.Runtime"],
+  "autoReferenced": true
+}
