@@ -1,14 +1,16 @@
 // Checks for the card rules (game/Assets/Scripts/Cards). Outside Assets, so Unity does not compile it.
 // Run from the repo root (see game/README.md). Prints "All card checks passed." or the failures.
 using System;
+using System.Linq;
 using Crease.Cards;
 
 static class CardsCheck
 {
-    static int failures;
+    static int failures, checks;
 
     static void Check(bool ok, string what)
     {
+        checks++;
         if (!ok) { failures++; Console.WriteLine("FAIL: " + what); }
     }
 
@@ -28,8 +30,10 @@ static class CardsCheck
         return new OwnedCard(d);
     }
 
-    static int Main()
+    static int Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == "--list") { List(); return 0; }
+
         // CR: flat attributes give that value for every role
         foreach (CardRole r in Enum.GetValues(typeof(CardRole)))
             Check(Card(r, 75, "A", BatPosition.Middle).Def.BaseCr == 75, "flat 75 gives CR 75 for " + r);
@@ -117,7 +121,50 @@ static class CardsCheck
         Check(spin.Spin && spin.Turn == 3.0 && spin.Swing == 0, "spinner turns, no swing");
         Check(CardToSim.ToBowler(Card(CardRole.Batter, 80, "A", BatPosition.Middle)) == null, "batters do not bowl");
 
-        Console.WriteLine(failures == 0 ? "All card checks passed." : failures + " card check(s) failed.");
+        // Starter set: 120 invented players, 8 regional teams of 15, exact CR targets, tier mix, valid XIs
+        var set = StarterSet.Cards;
+        Check(set.Count == 120, "starter set has 120 cards");
+        Check(set.Select(c => c.Id).Distinct().Count() == 120 && set.Select(c => c.Name).Distinct().Count() == 120, "starter ids and names unique");
+        for (int i = 0; i < set.Count; i++)
+            Check(set[i].BaseCr == StarterSet.Specs[i].TargetCr, set[i].Name + " CR " + set[i].BaseCr + " is not target " + StarterSet.Specs[i].TargetCr);
+        Check(set.Count(c => c.Tier == Tier.Star) == 8 && set.Count(c => c.Tier == Tier.Test) == 24
+            && set.Count(c => c.Tier == Tier.County) == 40 && set.Count(c => c.Tier == Tier.Club) == 48
+            && set.Count(c => c.Tier == Tier.Icon) == 0, "starter tier mix 8 Star, 24 Test, 40 County, 48 Club");
+        Check(StarterSet.Franchises.Length == 8, "8 regional teams");
+        foreach (var fr in StarterSet.Franchises)
+            Check(StarterSet.ForFranchise(fr).Select(x => x.Tier).Distinct().Count() == 4, fr + " has Club, County, Test and Star cards");
+        Check(set.All(c => c.Stats.Timing >= 1 && c.Stats.Timing <= 99 && c.Stats.Pace >= 1 && c.Stats.Pace <= 99), "attributes in range");
+        Check(set.Where(c => c.Role == CardRole.Batter).All(c => Math.Abs(c.Stats.Timing - c.BaseCr) <= 12)
+            && set.Where(c => c.Role == CardRole.PaceBowler).All(c => c.Stats.Timing < c.Stats.Pace), "profiles look like their role");
+        Check(StarterSet.Make(StarterSet.Specs[0]).Stats.Power == set[0].Stats.Power, "starter cards are the same every build");
+        foreach (var fr in StarterSet.Franchises)
+        {
+            var team = StarterSet.ForFranchise(fr);
+            Check(team.Count == 15, fr + " has 15 cards");
+            var sq = StarterSet.DefaultXi(fr);
+            Check(sq.IsValid && sq.Reserves.All(r => r != null), fr + " default XI is valid with 4 reserves");
+            Check(sq.XiRating >= 60 && sq.XiRating <= 75, fr + " XI Rating " + sq.XiRating + " is in the starter range 60-75");
+            Check(sq.BalancedAttack, fr + " default XI has a balanced attack");
+        }
+
+        Console.WriteLine(failures == 0 ? "All " + checks + " card checks passed." : failures + " card check(s) failed.");
         return failures == 0 ? 0 : 1;
+    }
+
+    static void List()
+    {
+        foreach (var f in StarterSet.Franchises)
+        {
+            var sq = StarterSet.DefaultXi(f);
+            Console.WriteLine();
+            Console.WriteLine(f + "  (default XI Rating " + sq.XiRating + ")");
+            foreach (var c in StarterSet.ForFranchise(f))
+            {
+                var a = c.Stats;
+                Console.WriteLine(string.Format("  {0,-18} {1,-11} {2,-9} {3,-6} CR {4,2} {5,-7} bat {6,2}/{7,2}/{8,2}  bowl {9,2}/{10,2}/{11,2}/{12,2}  fld {13,2} glv {14,2}",
+                    c.Name, c.Role, c.Position, c.Likes, c.BaseCr, c.Tier, a.Timing, a.Technique, a.Power,
+                    a.Pace, a.Accuracy, a.Movement, a.Variation, a.Fielding, a.Glovework));
+            }
+        }
     }
 }

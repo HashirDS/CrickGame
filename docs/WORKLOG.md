@@ -14,6 +14,12 @@ Template (copy it):
 
 ---
 
+## 2026-12-05 (later) | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
+- Did: starter card set, 120 invented players in eight Pakistani regional teams (Kashmir, Gilgit-Baltistan, Punjab, Saraikistan, Sindh, Balochistan, Hazara, Khyber Pakhtunkhwa), names chosen to fit each region. Roster in docs/STARTER_CARDS.md. 210 card checks pass, Unity compiles.
+- Next: squad screen (pick a region, set the XI, see XI Rating). Then, with asher, use the chosen XI in MatchController.
+- Problems / blockers: real player names wait for licences; the names in StarterSet.cs are the only place to change.
+- Files or scenes touched: game/Assets/Scripts/Cards/StarterSet.cs, game/Tools/CardsCheck.cs, docs/STARTER_CARDS.md, docs/GAME_DESIGN.md, CHANGELOG.md, CLAUDE.md, game/README.md. No scenes or prefabs edited.
+
 ## 2026-12-05 | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
 - Did: built the APK from the command line with the batting scene and ran it on the Pixel 7 emulator (API 35): it runs, no errors in the log. Wrote docs/GAME_DESIGN.md (card system with our own names and cricket rules, Crease 5s as the version 1 format) and coded it in game/Assets/Scripts/Cards (Crease.Cards). 43 checks in game/Tools/CardsCheck.cs pass, Unity compiles it with no errors.
 - Next: team review of GAME_DESIGN.md. Starter card set (invented players for the four teams), a squad screen, then wiring the XI into MatchController so card stats drive the match. Second innings and AI batting for Crease 5s.

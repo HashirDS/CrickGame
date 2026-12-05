@@ -4,9 +4,12 @@ All notable changes, newest first. Add your changes under [Unreleased] as you wo
 
 ## [Unreleased]
 
+- Added the starter card set (game/Assets/Scripts/Cards/StarterSet.cs): 120 invented players in eight Pakistani regional teams of 15: Kashmir, Gilgit-Baltistan, Punjab, Saraikistan, Sindh, Balochistan, Hazara and Khyber Pakhtunkhwa. Each team has 5 batters, 2 keepers, 2 all-rounders, 4 pace and 2 spin bowlers, and 1 Star, 3 Test, 5 County and 6 Club cards. Default XI Ratings are 68-70, so the teams are even. Full roster in docs/STARTER_CARDS.md.
+- CardsCheck now runs 210 checks (starter set included), all pass. Unity compiles it with no errors.
+
 - Added the card system design, docs/GAME_DESIGN.md: our own cricket names and rules. Crease Rating (CR), tiers Club to Icon, caps (0-5) and nets (0-30) for progress, form from recent matches, pitch liking, batting positions, partnerships and XI Rating. Currencies: Willow, Cherries, Stitches, Golden Stitches, Tour Miles, Bails, Net Hours. Version 1 format is Crease 5s: 5 overs per innings, 1 over per bowler.
 - Added the card rules in code: game/Assets/Scripts/Cards (assembly Crease.Cards, no Unity references): cards and CR, collection and wallet, caps and nets, the XI and XI Rating, match format, and CardToSim, which turns card attributes into match model values. Compiles in Unity 6.3 with no errors.
-- Added game/Tools/CardsCheck.cs: 43 checks on the card rules, all pass.
+- Added game/Tools/CardsCheck.cs: checks on the card rules, all pass.
 - Rebuilt the APK (46 MB, development) and ran it on the Pixel 7 emulator (API 35): the stadium, players, score card, timing meter and shot buttons show, no errors in the log, about 514 MB memory in use. ProjectSettings now carries version 0.4.0, code 400, from VERSION.
 
 - New in-match interface (game/Assets/Scripts/UI, assembly Crease.UI), built with uGUI and sized for landscape phones: score card with ball-by-ball chips, bowler card, result banner with commentary, a timing meter whose zones come from the match model's timing windows, round shot buttons that fire on touch-down with arrows pointing where each shot goes, a loft toggle, shot assist highlight and an end-of-innings panel with Play again. Replaces the immediate-mode placeholder.

@@ -132,7 +132,13 @@ The match model (`Crease.Core`) takes `Batter.Timing`, `Batter.Power` and a `Bow
 
 First guesses, to be tuned in play. The parity check uses fixed values, not cards, so tuning these never breaks it.
 
-## 6. Modes (build order)
+## 6. Starter set
+- Eight Pakistani regional teams: Kashmir, Gilgit-Baltistan, Punjab, Saraikistan, Sindh, Balochistan, Hazara, Khyber Pakhtunkhwa. These are the franchises for partnerships.
+- 15 invented players each (120 cards), with names that fit the region. Real players only after licences are signed.
+- Each team: 5 batters (2 openers, 2 middle, 1 finisher), 2 keepers, 2 all-rounders (pace and spin), 4 pace, 2 spin. Tiers: 1 Star, 3 Test, 5 County, 6 Club. No Icons; they come with Tours.
+- Default XI Ratings 68-70, so no region starts stronger. Roster: docs/STARTER_CARDS.md.
+
+## 7. Modes (build order)
 1. Quick match vs AI, Crease 5s (the batting scene exists; bowling and the second innings come next).
 2. Tour events: themed match series with Bails and tour cards.
 3. Head to head (online, needs a server).

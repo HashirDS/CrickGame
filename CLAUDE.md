@@ -15,7 +15,7 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 - Next: try the APK on a real Android phone (frame rate, touch timing); rigged human models with animation clips; menus, toss and team selection in Unity
 - Unity batch commands (tests, builds) need Unity Hub open and signed in, or they stop with "No valid Unity Editor license"
 - Shapes made at run time must use `game/Assets/Resources/Crease/PlaceholderLit.mat` (or PlaceholderUnlit.mat), not the default primitive material, which renders magenta in Android builds
-- Card system designed (docs/GAME_DESIGN.md) and coded in `game/Assets/Scripts/Cards` (Crease.Cards), 43 checks pass. Not yet used by any screen or by the match. Version 1 format: Crease 5s, 5 overs per innings, 1 over per bowler
+- Card system designed (docs/GAME_DESIGN.md) and coded in `game/Assets/Scripts/Cards` (Crease.Cards), with a starter set of 120 invented players in eight Pakistani regional teams (docs/STARTER_CARDS.md). 210 card checks pass. Not yet used by any screen or by the match. Version 1 format: Crease 5s, 5 overs per innings, 1 over per bowler
 - iOS module installed, iOS builds not set up yet (need a Mac or Unity Build Automation)
 - Last updated: 2026-12-05 by Ahmed Ali
 
