@@ -4,6 +4,11 @@ All notable changes, newest first. Add your changes under [Unreleased] as you wo
 
 ## [Unreleased]
 
+- Added the card system design, docs/GAME_DESIGN.md: our own cricket names and rules. Crease Rating (CR), tiers Club to Icon, caps (0-5) and nets (0-30) for progress, form from recent matches, pitch liking, batting positions, partnerships and XI Rating. Currencies: Willow, Cherries, Stitches, Golden Stitches, Tour Miles, Bails, Net Hours. Version 1 format is Crease 5s: 5 overs per innings, 1 over per bowler.
+- Added the card rules in code: game/Assets/Scripts/Cards (assembly Crease.Cards, no Unity references): cards and CR, collection and wallet, caps and nets, the XI and XI Rating, match format, and CardToSim, which turns card attributes into match model values. Compiles in Unity 6.3 with no errors.
+- Added game/Tools/CardsCheck.cs: 43 checks on the card rules, all pass.
+- Rebuilt the APK (46 MB, development) and ran it on the Pixel 7 emulator (API 35): the stadium, players, score card, timing meter and shot buttons show, no errors in the log, about 514 MB memory in use. ProjectSettings now carries version 0.4.0, code 400, from VERSION.
+
 - New in-match interface (game/Assets/Scripts/UI, assembly Crease.UI), built with uGUI and sized for landscape phones: score card with ball-by-ball chips, bowler card, result banner with commentary, a timing meter whose zones come from the match model's timing windows, round shot buttons that fire on touch-down with arrows pointing where each shot goes, a loft toggle, shot assist highlight and an end-of-innings panel with Play again. Replaces the immediate-mode placeholder.
 - New stadium and look (game/Assets/Scripts/Gameplay/Presentation): two-tier stands with a painted crowd, roof, floodlight towers, 32 sponsor boards, sight screen, sky dome, a striped outfield and a worn pitch, all generated in code. Sun with soft shadows, sky-coloured ambient light, FXAA and a broadcast grade (ACES tone mapping, bloom, contrast, vignette).
 - Players are now jointed rigs on the shared skeleton ported from the browser build (legs, pads, boots, torso, arms, gloves, head, hair, cap or helmet with grille, bat), with stance, backlift, shot, run-up, delivery and follow-through poses. Still placeholders until rigged models arrive.

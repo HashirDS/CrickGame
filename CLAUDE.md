@@ -15,8 +15,9 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 - Next: try the APK on a real Android phone (frame rate, touch timing); rigged human models with animation clips; menus, toss and team selection in Unity
 - Unity batch commands (tests, builds) need Unity Hub open and signed in, or they stop with "No valid Unity Editor license"
 - Shapes made at run time must use `game/Assets/Resources/Crease/PlaceholderLit.mat` (or PlaceholderUnlit.mat), not the default primitive material, which renders magenta in Android builds
+- Card system designed (docs/GAME_DESIGN.md) and coded in `game/Assets/Scripts/Cards` (Crease.Cards), 43 checks pass. Not yet used by any screen or by the match. Version 1 format: Crease 5s, 5 overs per innings, 1 over per bowler
 - iOS module installed, iOS builds not set up yet (need a Mac or Unity Build Automation)
-- Last updated: 2026-12-01 by asher
+- Last updated: 2026-12-05 by Ahmed Ali
 
 ## Start of every work session (everyone)
 1. `git pull` before touching anything.
@@ -33,7 +34,7 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 ## Who is working on what
 | Person | Area | Files / scenes they own right now |
 |---|---|---|
-| Ahmed Ali (Datix AI) | Project setup, build pipeline | `game/Assets/Editor`, build settings |
+| Ahmed Ali (Datix AI) | Project setup, build pipeline, card system | `game/Assets/Editor`, build settings, `game/Assets/Scripts/Cards`, `docs/GAME_DESIGN.md` |
 | asher / Hashir (HashirDS) | Browser prototype, C# match model, Unity batting scene, in-match UI, stadium look | `cricket-demo/`, `game/Assets/Scripts/Core`, `game/Assets/Scripts/Gameplay`, `game/Assets/Scripts/UI`, `game/Assets/Tests` |
 | (third member) | (fill in) | (fill in) |
 
@@ -55,7 +56,8 @@ Exact versions of every app, language setting, SDK and Unity package are in `req
 - `game/Assets/Tests`: edit-mode and play-mode tests (Unity Test Runner). The play-mode test saves pictures to `game/Captures`, which is not committed
 - Keep the repo in a short folder path. In a deeply nested folder, Unity package files pass the Windows path-length limit and the project fails to import
 - `game/Assets/Editor/XcricketSetup.cs`: project setup and APK build (menu: xcricket)
-- `docs/`: ARCHITECTURE.md (structure), WORKLOG.md (daily work record), DECISIONS.md (decisions)
+- `game/Assets/Scripts/Cards`: card system rules (assembly Crease.Cards, no Unity references). Checks: `game/Tools/CardsCheck.cs` (see game/README.md)
+- `docs/`: GAME_DESIGN.md (cards, ratings, currencies, rules), ARCHITECTURE.md (structure), WORKLOG.md (daily work record), DECISIONS.md (decisions)
 - `Builds/`: local APK output, never committed
 
 ## Build

@@ -5,6 +5,12 @@ Every important design or technical decision, so nobody has to ask "why did we d
 Template:
 
 ```
+## D-005 | 2026-12-05 | Own names and cricket rules for the card system, Crease 5s first
+- Decided by: Ahmed Ali
+- Decision: no names or rules taken from football card games. Our terms: Crease Rating, tiers Club, County, Test, Star, Icon, caps, nets, form, Willow, Cherries, Stitches, Tour Miles, Bails, Net Hours. Rules built on cricket: batting positions, pitch liking, partnerships, the 1-over-per-bowler limit. Version 1 plays Crease 5s, 5 overs per innings. Details in docs/GAME_DESIGN.md.
+- Why: our own identity, no confusion with another brand, and rules that only make sense in cricket are a reason to play our game. Short matches suit phones and the first build.
+- Alternatives considered: football-style ratings and currencies (rejected), T10 or T20 first (too long for version 1).
+
 ## D-NNN | YYYY-MM-DD | Title
 - Decided by:
 - Decision:

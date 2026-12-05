@@ -1,0 +1,7 @@
+{
+  "name": "Crease.Cards",
+  "rootNamespace": "Crease.Cards",
+  "references": ["Crease.Core"],
+  "noEngineReferences": true,
+  "autoReferenced": true
+}

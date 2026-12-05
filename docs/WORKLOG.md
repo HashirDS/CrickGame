@@ -14,6 +14,12 @@ Template (copy it):
 
 ---
 
+## 2026-12-05 | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
+- Did: built the APK from the command line with the batting scene and ran it on the Pixel 7 emulator (API 35): it runs, no errors in the log. Wrote docs/GAME_DESIGN.md (card system with our own names and cricket rules, Crease 5s as the version 1 format) and coded it in game/Assets/Scripts/Cards (Crease.Cards). 43 checks in game/Tools/CardsCheck.cs pass, Unity compiles it with no errors.
+- Next: team review of GAME_DESIGN.md. Starter card set (invented players for the four teams), a squad screen, then wiring the XI into MatchController so card stats drive the match. Second innings and AI batting for Crease 5s.
+- Problems / blockers: no real phone yet, so frame rate is still not measured. The emulator started with the Android Studio emulator, not from the Unity SDK.
+- Files or scenes touched: docs/GAME_DESIGN.md, game/Assets/Scripts/Cards (new), game/Tools/CardsCheck.cs, game/ProjectSettings/ProjectSettings.asset (version only), CHANGELOG.md, CLAUDE.md, docs/DECISIONS.md, game/README.md. No scenes or prefabs edited.
+
 ## 2026-12-01 (afternoon) | asher (HashirDS) | version 0.4.0 (unreleased work)
 - Did: new uGUI interface (Crease.UI), code-built stadium and broadcast lighting, jointed player rigs replacing capsules. Play test now bats a whole innings through the real buttons. Checked the interface on the API 37 emulator: it renders, and touch works (Loft toggled).
 - Next: try on a real phone for frame rate; replace the rig with rigged human models and animation clips; menus, toss and team selection in Unity; study a top mobile sports game for structure and flow.
