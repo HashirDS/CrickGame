@@ -14,6 +14,12 @@ Template (copy it):
 
 ---
 
+## 2026-12-06 | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
+- Did: checked yesterday's squad screen fixes on the emulator: layout fits and is centred, swapping works, Play starts the match with the chosen XI (Kashmir vs Gilgit-Baltistan, kits and bowler names right). Made the pitch name match the in-match HUD. Play-mode test passes.
+- Next: rewards after a match (Willow, Net Hours, Tour Miles, form updates), then a way back from the match to the squad screen.
+- Problems / blockers: none. Tell asher about the small hooks in MatchController, MatchHud and the play test (see the 2026-12-05 evening entry).
+- Files or scenes touched: game/Assets/Scripts/SquadUI/SquadScreen.cs, docs/GAME_DESIGN.md, CHANGELOG.md, CLAUDE.md, docs/WORKLOG.md. No scenes or prefabs edited.
+
 ## 2026-12-05 (evening) | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
 - Did: squad screen (Crease.SquadUI) before the match, cards now drive the match (CardTeams), Finisher slots 5-7. Unity tests pass (1 play-mode, 12 edit-mode), 227 card checks pass. First APK with the screen ran on the emulator and the screen showed correctly; fixed the reserve columns spilling over, the ground name wrapping, and centred the layout on wide phones.
 - Next (resume here): the fixed APK is built (Builds/xcricket.apk) but not yet looked at, the emulator went offline. Start the emulator, install, check the squad screen layout, try a swap and Play. Then push. After that: rewards after a match (Willow, Net Hours, Tour Miles, form updates).

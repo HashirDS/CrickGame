@@ -143,7 +143,7 @@ namespace Crease.SquadUI
             opponentKit.color = Hex(CardTeams.KitFor(opp).Shirt);
             Stadium st = MatchData.Stadiums[ground];
             groundText.text = st.Name;
-            groundCaption.text = "GROUND  ·  " + PitchName(Pitch).ToUpperInvariant();
+            groundCaption.text = "GROUND  ·  " + st.PitchName.ToUpperInvariant();   // same name the match shows; Hard counts as Flat for pitch liking
 
             for (int i = 0; i < 11; i++) Fill(starterRows[i], xi.Starters[i], i, true);
             for (int i = 0; i < Squad.ReserveCount; i++) Fill(reserveRows[i], xi.Reserves[i], i, false);
@@ -213,16 +213,6 @@ namespace Crease.SquadUI
                 case CardRole.PaceBowler: return "Pace";
                 case CardRole.SpinBowler: return "Spin";
                 default: return d.BowlsSpin ? "All-r (spin)" : "All-r (pace)";
-            }
-        }
-
-        static string PitchName(PitchType p)
-        {
-            switch (p)
-            {
-                case PitchType.Green: return "Green pitch";
-                case PitchType.Dusty: return "Dusty pitch";
-                default: return "Flat pitch";
             }
         }
 

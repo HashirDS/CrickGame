@@ -4,6 +4,8 @@ All notable changes, newest first. Add your changes under [Unreleased] as you wo
 
 ## [Unreleased]
 
+- Checked the squad screen on the Pixel 7 emulator (2400 x 1080): layout fits and is centred, a swap (keeper from the reserves) updates the slot values and XI Rating, and Play starts the match with the chosen XI, region kits and the opponent's bowlers. The squad screen now shows the ground's own pitch name (Hard, Green, Dusty), the same as the match.
+
 - Added the squad screen (game/Assets/Scripts/SquadUI, assembly Crease.SquadUI), shown before the match: pick your region, the opponent and the ground (its pitch shows which cards like it), see the XI in batting order with each slot's value and penalties, the 4 reserves, XI Rating, partnerships, balanced attack and the 5-bowler rule. Tap a player, then another, to swap them. Best XI resets, Play starts the match with your XI against the opponent's best XI.
 - The match now uses the cards: CardTeams turns an XI into the match team (batting order, keeper, 5 bowlers, kits per region). Form and pitch liking change how a card plays.
 - Batting positions: Finisher now covers slots 5-7 (was 6-7), Middle 3-4.
