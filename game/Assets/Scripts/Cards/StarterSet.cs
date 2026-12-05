@@ -250,7 +250,13 @@ namespace Crease.Cards
         /// best all-rounder, then the best 4 bowlers with at least one spinner. The rest are reserves.</summary>
         public static Squad DefaultXi(string franchise)
         {
-            var team = ForFranchise(franchise).Select(d => new OwnedCard(d)).ToList();
+            return DefaultXi(ForFranchise(franchise).Select(d => new OwnedCard(d)));
+        }
+
+        /// <summary>Best XI from a team's owned cards (keeps their caps, nets and form).</summary>
+        public static Squad DefaultXi(IEnumerable<OwnedCard> owned)
+        {
+            var team = owned.ToList();
             Func<CardRole, IEnumerable<OwnedCard>> byRole = r => team.Where(c => c.Def.Role == r).OrderByDescending(c => c.Cr);
             var sq = new Squad();
             var batters = byRole(CardRole.Batter).ToList();

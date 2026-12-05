@@ -14,6 +14,12 @@ Template (copy it):
 
 ---
 
+## 2026-12-05 (late night) | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
+- Did: match rewards (Willow, Net Hours, Tour Miles), form changes after each match, a profile saved on the device, a results panel with Play again and Squad, and the wallet and form on the squad screen. Checked the whole loop on the emulator. Added the SquadFlowTests play-mode test.
+- Next: install FC Mobile and cricket games on the emulator for reference (needs a Google sign-in by the user); then spending currencies (nets, caps) and bowling.
+- Problems / blockers: the Squad button reloads the scene; tests use SquadScreen.ReopenWithoutReload instead, because a reload during tests disturbs the test runner.
+- Files or scenes touched: game/Assets/Scripts/Cards/Profile.cs, StarterSet.cs, game/Assets/Scripts/SquadUI (Ui.cs, ProfileStore.cs, MatchWatcher.cs, SquadScreen.cs), game/Assets/Tests/Squad, game/Tools/CardsCheck.cs, docs. No scenes or prefabs edited.
+
 ## 2026-12-05 (night) | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
 - Did: checked yesterday's squad screen fixes on the emulator: layout fits and is centred, swapping works, Play starts the match with the chosen XI (Kashmir vs Gilgit-Baltistan, kits and bowler names right). Made the pitch name match the in-match HUD. Play-mode test passes.
 - Next: rewards after a match (Willow, Net Hours, Tour Miles, form updates), then a way back from the match to the squad screen.

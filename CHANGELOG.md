@@ -4,6 +4,9 @@ All notable changes, newest first. Add your changes under [Unreleased] as you wo
 
 ## [Unreleased]
 
+- Match rewards and a saved profile: after each innings the player gets Willow (150 + 5 a run + 10 a four + 20 a six), Net Hours (10 + 2 a perfect shot) and Tour Miles (50 + 1 a run). XI batters gain or lose form from their own score, and reserves drift back to normal. The profile (all 120 starter cards, wallet, form, chosen region, matches played) is saved on the device (Profile.cs, ProfileStore.cs) and the squad screen shows the wallet and each card's form.
+- Results panel when the innings ends (MatchWatcher.cs): score, rewards, form changes and totals, with Play again and Squad (back to the squad screen). Checked on the Pixel 7 emulator. New play-mode test SquadFlowTests (squad, swap, Play, innings, rewards, Play again, back); 2 play-mode and 12 edit-mode tests pass, 239 card checks pass.
+
 - Checked the squad screen on the Pixel 7 emulator (2400 x 1080): layout fits and is centred, a swap (keeper from the reserves) updates the slot values and XI Rating, and Play starts the match with the chosen XI, region kits and the opponent's bowlers. The squad screen now shows the ground's own pitch name (Hard, Green, Dusty), the same as the match.
 
 - Added the squad screen (game/Assets/Scripts/SquadUI, assembly Crease.SquadUI), shown before the match: pick your region, the opponent and the ground (its pitch shows which cards like it), see the XI in batting order with each slot's value and penalties, the 4 reserves, XI Rating, partnerships, balanced attack and the 5-bowler rule. Tap a player, then another, to swap them. Best XI resets, Play starts the match with your XI against the opponent's best XI.

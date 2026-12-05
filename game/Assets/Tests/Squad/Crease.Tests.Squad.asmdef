@@ -1,0 +1,9 @@
+{
+  "name": "Crease.Tests.Squad",
+  "rootNamespace": "Crease.Tests",
+  "references": ["Crease.Core", "Crease.Cards", "Crease.Game", "Crease.UI", "Crease.SquadUI", "UnityEngine.UI", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

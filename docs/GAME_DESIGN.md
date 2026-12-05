@@ -1,4 +1,4 @@
-# Game design: player cards, ratings, currencies, progression
+﻿# Game design: player cards, ratings, currencies, progression
 
 Version 0.2 (2026-12-05, Ahmed Ali). Status: first draft, open for team review. Code: `game/Assets/Scripts/Cards` (assembly Crease.Cards).
 
@@ -137,6 +137,14 @@ First guesses, to be tuned in play. The parity check uses fixed values, not card
 - 15 invented players each (120 cards), with names that fit the region. Real players only after licences are signed.
 - Each team: 5 batters (2 openers, 2 middle, 1 finisher), 2 keepers, 2 all-rounders (pace and spin), 4 pace, 2 spin. Tiers: 1 Star, 3 Test, 5 County, 6 Club. No Icons; they come with Tours.
 - Default XI Ratings 68-70, so no region starts stronger. Roster: docs/STARTER_CARDS.md.
+
+## 6a. Match rewards (version 1)
+After each innings:
+- Willow: 150 + 5 a run + 10 a four + 20 a six.
+- Net Hours: 10 + 2 a perfect shot.
+- Tour Miles: 50 + 1 a run.
+- Form: each XI batter who scores 30 or more goes up one step, one who scores under 5 goes down one (range -3 to +3). Reserves who sit out drift one step back towards 0.
+The profile (cards, wallet, form, region, matches) is saved on the device.
 
 ## 7. Modes (build order)
 1. Quick match vs AI, Crease 5s (the batting scene exists; bowling and the second innings come next).

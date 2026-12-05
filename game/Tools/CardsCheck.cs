@@ -169,6 +169,43 @@ static class CardsCheck
         foreach (var fr in StarterSet.Franchises)
             Check(CardTeams.ShortName(fr).Length == 3 && CardTeams.KitFor(fr).Shirt.StartsWith("#"), fr + " has a short name and kit");
 
+        // Rewards and saved profile
+        var ms = new MatchSummary { Region = StarterSet.Kashmir };
+        ms.AddBall("A", 4, false); ms.AddBall("A", 0, true); ms.AddBall("B", 6, false); ms.AddBall("B", 1, false);
+        Check(ms.Batters.Count == 2 && ms.Batters[0].Runs == 4 && ms.Batters[0].Out && ms.Batters[1].Runs == 7 && ms.Batters[1].Balls == 2, "innings split by batter");
+        ms.Runs = 40; ms.Fours = 3; ms.Sixes = 2; ms.Perfect = 4;
+        var rw = Rewards.For(ms);
+        Check(rw.Willow == 150 + 200 + 30 + 40 && rw.NetHours == 18 && rw.TourMiles == 90, "reward formula");
+
+        var prof = Profile.New();
+        Check(prof.Collection.Cards.Count() == 120 && prof.Region == StarterSet.Kashmir, "new profile owns the starter set");
+        var kxi = StarterSet.DefaultXi(prof.Team(StarterSet.Kashmir));
+        var opener = kxi.Starters[0]; var duck = kxi.Starters[1]; var reserve = kxi.Reserves[0];
+        reserve.Form = 1; reserve.FormIdleMatches = 2;
+        var sum = new MatchSummary { Region = StarterSet.Kashmir, Runs = 33 };
+        sum.AddBall(opener.Def.Name, 31, false); sum.AddBall(opener.Def.Name, 0, true); sum.AddBall(duck.Def.Name, 2, true);
+        var got = prof.ApplyMatch(sum, kxi);
+        Check(opener.Form == 1 && duck.Form == -1 && got.FormUp.Contains(opener.Def.Name) && got.FormDown.Contains(duck.Def.Name), "form follows the innings");
+        Check(reserve.Form == 0, "reserve form drifts back after 3 idle matches");
+        Check(prof.Wallet.Get(Currency.Willow) == got.Willow && prof.Matches == 1, "rewards added to the wallet");
+        Check(StarterSet.DefaultXi(prof.Team(StarterSet.Kashmir)).Starters.Contains(opener), "XI is built from the owned cards, form kept");
+
+        prof.Region = StarterSet.Sindh;
+        opener.Caps = 2; opener.NetsLevel = 7; opener.Focus = NetsFocus.Fielding;
+        prof.Wallet.AddStitches(opener.Def.PlayerId, 13);
+        var text = prof.Save();
+        var back = Profile.Load(text);
+        var ob = back.Collection.Find(opener.Def.Id);
+        Check(back.Region == StarterSet.Sindh && back.Matches == 1 && back.Wallet.Get(Currency.Willow) == got.Willow
+            && back.Wallet.Get(Currency.NetHours) == got.NetHours, "save keeps region, matches, wallet");
+        Check(ob.Caps == 2 && ob.NetsLevel == 7 && ob.Focus == NetsFocus.Fielding && ob.Form == 1
+            && back.Wallet.Stitches(opener.Def.PlayerId) == 13, "save keeps card progress and stitches");
+        Check(back.Save() == text, "save, load, save gives the same text");
+        Check(Profile.Load("").Collection.Cards.Count() == 120 && Profile.Load("junk").Matches == 0, "missing or foreign save gives a new profile");
+        var bad = Profile.Load(Profile.Version + "\nmatches\tx\ncard\tnope\t1\nwallet\tWillow\t-5\ncard\t" + opener.Def.Id + "\t9\t99\tBatting\t7\t0\n");
+        var ob2 = bad.Collection.Find(opener.Def.Id);
+        Check(bad.Matches == 0 && bad.Wallet.Get(Currency.Willow) == 0 && ob2.Caps == 5 && ob2.NetsLevel == 30 && ob2.Form == 3, "damaged save lines are skipped or clamped");
+
         Console.WriteLine(failures == 0 ? "All " + checks + " card checks passed." : failures + " card check(s) failed.");
         return failures == 0 ? 0 : 1;
     }
