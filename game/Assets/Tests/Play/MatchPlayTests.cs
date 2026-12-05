@@ -73,6 +73,13 @@ namespace Crease.Tests
             Time.captureFramerate = 60;
             yield return null;
             yield return null;
+            // The squad screen comes first: start the match with its default XI.
+            if (GameObject.Find("Squad Play button") != null)
+            {
+                Tap("Squad Play button");
+                yield return null;
+                yield return null;
+            }
             var match = Object.FindFirstObjectByType<MatchController>();
             var hud = Object.FindFirstObjectByType<MatchHud>();
             Assert.NotNull(match, "the match should build itself when play starts");

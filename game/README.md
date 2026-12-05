@@ -38,7 +38,7 @@ fc.exe "$env:TEMP\parity_cs.txt" "$env:TEMP\parity_js.txt"
 From the repository root:
 
 ```powershell
-& "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo "-out:$env:TEMP\CardsCheck.exe" game\Assets\Scripts\Core\Sim\CricketSim.cs game\Assets\Scripts\Core\Data\MatchData.cs game\Assets\Scripts\Cards\PlayerCard.cs game\Assets\Scripts\Cards\Collection.cs game\Assets\Scripts\Cards\Squad.cs game\Assets\Scripts\Cards\CardToSim.cs game\Assets\Scripts\Cards\StarterSet.cs game\Tools\CardsCheck.cs
+& "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo "-out:$env:TEMP\CardsCheck.exe" game\Assets\Scripts\Core\Sim\CricketSim.cs game\Assets\Scripts\Core\Data\MatchData.cs game\Assets\Scripts\Cards\PlayerCard.cs game\Assets\Scripts\Cards\Collection.cs game\Assets\Scripts\Cards\Squad.cs game\Assets\Scripts\Cards\CardToSim.cs game\Assets\Scripts\Cards\StarterSet.cs game\Assets\Scripts\Cards\CardTeams.cs game\Tools\CardsCheck.cs
 & "$env:TEMP\CardsCheck.exe"
 ```
 

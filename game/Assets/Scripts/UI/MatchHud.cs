@@ -43,6 +43,7 @@ namespace Crease.UI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
+            if (!MatchController.AutoStart) return;   // the squad screen adds the HUD with the match
             if (FindFirstObjectByType<MatchHud>() == null) new GameObject("HUD").AddComponent<MatchHud>();
         }
 

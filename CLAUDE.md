@@ -16,6 +16,7 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 - Unity batch commands (tests, builds) need Unity Hub open and signed in, or they stop with "No valid Unity Editor license"
 - Shapes made at run time must use `game/Assets/Resources/Crease/PlaceholderLit.mat` (or PlaceholderUnlit.mat), not the default primitive material, which renders magenta in Android builds
 - Card system designed (docs/GAME_DESIGN.md) and coded in `game/Assets/Scripts/Cards` (Crease.Cards), with a starter set of 120 invented players in eight Pakistani regional teams (docs/STARTER_CARDS.md). 210 card checks pass. Not yet used by any screen or by the match. Version 1 format: Crease 5s, 5 overs per innings, 1 over per bowler
+- Squad screen (`game/Assets/Scripts/SquadUI`) comes before the match; the chosen XI plays the match. Last emulator check of its layout fixes is still to do (see WORKLOG)
 - iOS module installed, iOS builds not set up yet (need a Mac or Unity Build Automation)
 - Last updated: 2026-12-05 by Ahmed Ali
 
@@ -34,7 +35,7 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 ## Who is working on what
 | Person | Area | Files / scenes they own right now |
 |---|---|---|
-| Ahmed Ali (Datix AI) | Project setup, build pipeline, card system | `game/Assets/Editor`, build settings, `game/Assets/Scripts/Cards`, `docs/GAME_DESIGN.md` |
+| Ahmed Ali (Datix AI) | Project setup, build pipeline, card system | `game/Assets/Editor`, build settings, `game/Assets/Scripts/Cards`, `game/Assets/Scripts/SquadUI`, `docs/GAME_DESIGN.md` |
 | asher / Hashir (HashirDS) | Browser prototype, C# match model, Unity batting scene, in-match UI, stadium look | `cricket-demo/`, `game/Assets/Scripts/Core`, `game/Assets/Scripts/Gameplay`, `game/Assets/Scripts/UI`, `game/Assets/Tests` |
 | (third member) | (fill in) | (fill in) |
 

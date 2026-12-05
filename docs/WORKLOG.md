@@ -14,6 +14,12 @@ Template (copy it):
 
 ---
 
+## 2026-12-05 (evening) | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
+- Did: squad screen (Crease.SquadUI) before the match, cards now drive the match (CardTeams), Finisher slots 5-7. Unity tests pass (1 play-mode, 12 edit-mode), 227 card checks pass. First APK with the screen ran on the emulator and the screen showed correctly; fixed the reserve columns spilling over, the ground name wrapping, and centred the layout on wide phones.
+- Next (resume here): the fixed APK is built (Builds/xcricket.apk) but not yet looked at, the emulator went offline. Start the emulator, install, check the squad screen layout, try a swap and Play. Then push. After that: rewards after a match (Willow, Net Hours, Tour Miles, form updates).
+- Problems / blockers: small changes in asher's files (MatchController.cs, MatchHud.cs, MatchPlayTests.cs) to start the match from the squad screen; tell asher.
+- Files or scenes touched: game/Assets/Scripts/SquadUI (new), game/Assets/Scripts/Cards (CardTeams.cs new, CardToSim.cs, Squad.cs), game/Assets/Scripts/Gameplay/MatchController.cs, game/Assets/Scripts/UI/MatchHud.cs, game/Assets/Tests/Play/MatchPlayTests.cs, game/Tools/CardsCheck.cs, docs. No scenes or prefabs edited.
+
 ## 2026-12-05 (later) | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
 - Did: starter card set, 120 invented players in eight Pakistani regional teams (Kashmir, Gilgit-Baltistan, Punjab, Saraikistan, Sindh, Balochistan, Hazara, Khyber Pakhtunkhwa), names chosen to fit each region. Roster in docs/STARTER_CARDS.md. 210 card checks pass, Unity compiles.
 - Next: squad screen (pick a region, set the XI, see XI Rating). Then, with asher, use the chosen XI in MatchController.

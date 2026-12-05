@@ -37,6 +37,15 @@ namespace Crease.Cards
         public readonly OwnedCard[] Reserves = new OwnedCard[ReserveCount];
         public MatchFormat Format = MatchFormat.Crease5s;
 
+        /// <summary>Swap two places. Each place is a starter slot (0-10) or a reserve (0-3).
+        /// Swapping two starters changes the batting order.</summary>
+        public void Swap(bool aStarter, int a, bool bStarter, int b)
+        {
+            var arrA = aStarter ? Starters : Reserves;
+            var arrB = bStarter ? Starters : Reserves;
+            var t = arrA[a]; arrA[a] = arrB[b]; arrB[b] = t;
+        }
+
         /// <summary>CR lost for a role in a slot.</summary>
         public static int RolePenalty(CardRole role, SlotType slot)
         {
@@ -56,7 +65,7 @@ namespace Crease.Cards
         public static BatPosition PositionOf(int slot)
         {
             if (slot <= 1) return BatPosition.Opener;
-            if (slot <= 4) return BatPosition.Middle;
+            if (slot <= 3) return BatPosition.Middle;
             if (slot <= 6) return BatPosition.Finisher;
             return BatPosition.None;
         }

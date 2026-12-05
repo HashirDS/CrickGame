@@ -147,6 +147,28 @@ static class CardsCheck
             Check(sq.BalancedAttack, fr + " default XI has a balanced attack");
         }
 
+        // Squad screen support: swaps, and turning an XI into the match team
+        var pun = StarterSet.DefaultXi(StarterSet.Punjab);
+        var first = pun.Starters[0]; var res0 = pun.Reserves[0];
+        pun.Swap(true, 0, true, 1);
+        Check(pun.Starters[1] == first, "swapping two starters changes the batting order");
+        pun.Swap(true, 1, false, 0);
+        Check(pun.Starters[1] == res0 && pun.Reserves[0] == first, "swapping a starter and a reserve");
+        pun = StarterSet.DefaultXi(StarterSet.Punjab);
+        var mt = CardTeams.ToMatchTeam(pun, StarterSet.Punjab, PitchType.Green);
+        Check(mt.Players.Length == 11 && mt.Batters.Length == 11 && mt.Short == "PUN", "match team has 11 players in order");
+        Check(mt.Players[0].Name == pun.Starters[0].Def.Name && mt.Players[10].Name == pun.Starters[10].Def.Name, "match team keeps the batting order");
+        Check(mt.Players.Count(x => x.Role == Crease.Data.Role.Keeper) == 1 && mt.Players[5].Role == Crease.Data.Role.Keeper, "slot 6 keeps wicket");
+        Check(mt.Bowlers.Length == 5 && mt.Players.Count(x => x.Role == Crease.Data.Role.Bowler) == 5, "5 bowlers for Crease 5s");
+        Check(mt.Players.Where(x => x.Role == Crease.Data.Role.Bowler).All(x => x.Bowling != null && x.Style != ""), "every bowler has a bowling model and style");
+        var lover = pun.Starters[0];
+        var otherPitch = lover.Def.Likes == PitchType.Flat ? PitchType.Green : PitchType.Flat;
+        Check(CardToSim.ToBatter(lover, lover.Def.Likes).Timing > CardToSim.ToBatter(lover, otherPitch).Timing, "liked pitch makes the card play better");
+        Check(CardTeams.PitchOf(Crease.Data.MatchData.Stadiums[0]) == PitchType.Flat && CardTeams.PitchOf(Crease.Data.MatchData.Stadiums[1]) == PitchType.Green
+            && CardTeams.PitchOf(Crease.Data.MatchData.Stadiums[2]) == PitchType.Dusty, "grounds map to flat, green, dusty");
+        foreach (var fr in StarterSet.Franchises)
+            Check(CardTeams.ShortName(fr).Length == 3 && CardTeams.KitFor(fr).Shirt.StartsWith("#"), fr + " has a short name and kit");
+
         Console.WriteLine(failures == 0 ? "All " + checks + " card checks passed." : failures + " card check(s) failed.");
         return failures == 0 ? 0 : 1;
     }

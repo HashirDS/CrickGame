@@ -1,0 +1,6 @@
+{
+  "name": "Crease.SquadUI",
+  "rootNamespace": "Crease.SquadUI",
+  "references": ["Crease.Core", "Crease.Cards", "Crease.Game", "Crease.UI", "Unity.InputSystem", "UnityEngine.UI", "Unity.RenderPipelines.Core.Runtime"],
+  "autoReferenced": true
+}

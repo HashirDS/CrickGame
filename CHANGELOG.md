@@ -4,6 +4,11 @@ All notable changes, newest first. Add your changes under [Unreleased] as you wo
 
 ## [Unreleased]
 
+- Added the squad screen (game/Assets/Scripts/SquadUI, assembly Crease.SquadUI), shown before the match: pick your region, the opponent and the ground (its pitch shows which cards like it), see the XI in batting order with each slot's value and penalties, the 4 reserves, XI Rating, partnerships, balanced attack and the 5-bowler rule. Tap a player, then another, to swap them. Best XI resets, Play starts the match with your XI against the opponent's best XI.
+- The match now uses the cards: CardTeams turns an XI into the match team (batting order, keeper, 5 bowlers, kits per region). Form and pitch liking change how a card plays.
+- Batting positions: Finisher now covers slots 5-7 (was 6-7), Middle 3-4.
+- Small hooks in asher's code so the match waits for the squad screen: MatchController.AutoStart, StartTeam, StartOpponent, StartGround; MatchHud skips its own start when AutoStart is false; the play test taps the squad screen's Play button first. Play-mode test and 12 edit-mode tests pass, 227 card checks pass.
+
 - Added the starter card set (game/Assets/Scripts/Cards/StarterSet.cs): 120 invented players in eight Pakistani regional teams of 15: Kashmir, Gilgit-Baltistan, Punjab, Saraikistan, Sindh, Balochistan, Hazara and Khyber Pakhtunkhwa. Each team has 5 batters, 2 keepers, 2 all-rounders, 4 pace and 2 spin bowlers, and 1 Star, 3 Test, 5 County and 6 Club cards. Default XI Ratings are 68-70, so the teams are even. Full roster in docs/STARTER_CARDS.md.
 - CardsCheck now runs 210 checks (starter set included), all pass. Unity compiles it with no errors.
 

@@ -22,7 +22,7 @@ All names and rules here are our own and built on cricket ideas. We looked at ho
 | All-rounder (pace or spin) | `AllRounder` |
 
 ### Batting position (batters, keepers and all-rounders)
-Every card that bats has a natural position: **Opener** (slots 1-2), **Middle** (slots 3-5) or **Finisher** (slots 6-7). Batting outside it costs 3 CR. Tailenders (bowlers) have no position and bat 8-11.
+Every card that bats has a natural position: **Opener** (slots 1-2), **Middle** (slots 3-4) or **Finisher** (slots 5-7). Batting outside it costs 3 CR. Tailenders (bowlers) have no position and bat 8-11.
 
 ### Pitch liking
 Every card likes one pitch: **Green** (seam), **Dusty** (spin) or **Flat** (batting). On that pitch the card plays with **+2 Match Form**. The pitch is shown before the toss, so picking the XI for the pitch is part of the game.

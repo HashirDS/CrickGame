@@ -20,9 +20,16 @@ namespace Crease.Game
         enum Phase { Bowling, Hit, Through, Result, Over }
 
         // Builds the match in whatever scene is open, so pressing Play is all it takes.
+        // A screen that comes first (the squad screen) sets AutoStart to false and creates the match itself.
+        public static bool AutoStart = true;
+        // Teams and ground for the next match; null means the built-in demo teams.
+        public static Team StartTeam, StartOpponent;
+        public static Stadium StartGround;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
+            if (!AutoStart) return;
             if (FindFirstObjectByType<MatchController>() == null) new GameObject("Match").AddComponent<MatchController>();
         }
 
@@ -97,8 +104,8 @@ namespace Crease.Game
 
         void Awake()
         {
-            user = MatchData.Teams[0]; opp = MatchData.Teams[1];
-            stadium = MatchData.Stadiums[0]; diff = MatchData.Difficulties[1];
+            user = StartTeam ?? MatchData.Teams[0]; opp = StartOpponent ?? MatchData.Teams[1];
+            stadium = StartGround ?? MatchData.Stadiums[0]; diff = MatchData.Difficulties[1];
             BuildWorld();
             NewMatch();
         }
