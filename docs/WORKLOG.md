@@ -14,7 +14,7 @@ Template (copy it):
 
 ---
 
-## 2026-12-06 | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
+## 2026-12-05 (night) | Ahmed Ali (Datix AI) | version 0.4.0 (unreleased work)
 - Did: checked yesterday's squad screen fixes on the emulator: layout fits and is centred, swapping works, Play starts the match with the chosen XI (Kashmir vs Gilgit-Baltistan, kits and bowler names right). Made the pitch name match the in-match HUD. Play-mode test passes.
 - Next: rewards after a match (Willow, Net Hours, Tour Miles, form updates), then a way back from the match to the squad screen.
 - Problems / blockers: none. Tell asher about the small hooks in MatchController, MatchHud and the play test (see the 2026-12-05 evening entry).

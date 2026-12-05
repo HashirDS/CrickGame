@@ -16,9 +16,9 @@ Project Crease (also called xcricket in the Datix AI files; final name not decid
 - Unity batch commands (tests, builds) need Unity Hub open and signed in, or they stop with "No valid Unity Editor license"
 - Shapes made at run time must use `game/Assets/Resources/Crease/PlaceholderLit.mat` (or PlaceholderUnlit.mat), not the default primitive material, which renders magenta in Android builds
 - Card system designed (docs/GAME_DESIGN.md) and coded in `game/Assets/Scripts/Cards` (Crease.Cards), with a starter set of 120 invented players in eight Pakistani regional teams (docs/STARTER_CARDS.md). 210 card checks pass. Not yet used by any screen or by the match. Version 1 format: Crease 5s, 5 overs per innings, 1 over per bowler
-- Squad screen (`game/Assets/Scripts/SquadUI`) comes before the match; the chosen XI plays the match. Checked on the emulator on 2026-12-06
+- Squad screen (`game/Assets/Scripts/SquadUI`) comes before the match; the chosen XI plays the match. Checked on the emulator on 2026-12-05
 - iOS module installed, iOS builds not set up yet (need a Mac or Unity Build Automation)
-- Last updated: 2026-12-06 by Ahmed Ali
+- Last updated: 2026-12-05 by Ahmed Ali
 
 ## Start of every work session (everyone)
 1. `git pull` before touching anything.
